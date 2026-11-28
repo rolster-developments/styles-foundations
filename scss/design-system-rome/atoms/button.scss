@@ -1,9 +1,9 @@
 // Rolster Technology Button Component
-// v1.4.0
+// v1.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 23/Nov/2026
+// Updated: 28/Nov/2026
 
 .rls-button {
   --pvt-button-content-radius: var(
@@ -11,11 +11,11 @@
     var(--rls-sizing-x4)
   );
 
-  --pvt-ghost-background: transparent;
+  --pvt-ghost-background: var(--rls-app-color-100);
   --pvt-ghost-font-color: var(--rls-theme-color-500);
-  --pvt-ghost-border: var(--rls-border-1) solid var(--rls-theme-color-500);
+  --pvt-ghost-border: none;
 
-  --pvt-flat-background: var(--rls-app-color-100);
+  --pvt-flat-background: var(--rls-theme-color-050);
   --pvt-flat-font-color: var(--rls-theme-color-500);
   --pvt-flat-border: none;
 
@@ -24,13 +24,10 @@
   --pvt-raised-border: none;
 
   &:not(:disabled):hover {
-    --pvt-ghost-background: color-mix(
-      in srgb,
-      var(--rls-theme-color-500) 8%,
-      transparent
-    );
+    --pvt-ghost-background: var(--rls-app-color-200);
+    --pvt-ghost-font-color: var(--rls-theme-color-600);
 
-    --pvt-flat-background: var(--rls-app-color-200);
+    --pvt-flat-background: var(--rls-theme-color-100);
     --pvt-flat-font-color: var(--rls-theme-color-600);
 
     --pvt-raised-background: var(--rls-theme-gradient-400);
@@ -43,8 +40,12 @@
   }
 
   &__content {
-    &--flat {
+    &--ghost {
       --pvt-button-ripple-background: var(--rls-app-color-400);
+    }
+
+    &--flat {
+      --pvt-button-ripple-background: var(--rls-theme-color-500);
     }
 
     &--raised {
