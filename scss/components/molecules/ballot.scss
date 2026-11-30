@@ -1,9 +1,9 @@
 // Rolster Technology Ballot Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 20/Nov/2026
+// Updated: 30/Nov/2026
 
 .rls-ballot {
   --pvt-avatar-dimension: var(--rls-sizing-x20);
@@ -73,9 +73,7 @@
   }
 
   &__title {
-    --rlc-skeleton-text-font-size: var(--pvt-title-font-size);
-    --rlc-skeleton-text-height: auto;
-    --rlc-skeleton-text-letter-spacing: var(--pvt-title-letter-spacing);
+    --rlc-skeleton-height: var(--pvt-title-line-height);
 
     position: relative;
     width: 100%;
@@ -93,9 +91,7 @@
   }
 
   &__subtitle {
-    --rlc-skeleton-text-font-size: var(--pvt-subtitle-font-size);
-    --rlc-skeleton-text-height: auto;
-    --rlc-skeleton-text-letter-spacing: var(--pvt-subtitle-letter-spacing);
+    --rlc-skeleton-height: var(--pvt-subtitle-line-height);
 
     position: relative;
     width: var(--rlc-ballot-subtitle-width, 100%);
