@@ -1,9 +1,9 @@
 // Rolster Technology App Component
-// v3.1.0
+// v3.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 23/Abr/2026
-// Updated: 21/Nov/2026
+// Updated: 02/Dic/2026
 
 .rls-app {
   &-body {
@@ -60,6 +60,16 @@
     & + .rls-app-page__content {
       padding: calc(var(--pvt-toolbar-height) + var(--pvt-content-padding-top))
         var(--rls-sizing-x8) 0rem var(--rls-sizing-x8);
+    }
+  }
+}
+
+@media screen and (min-width: 641px) and (max-width: 1280px) {
+  .rls-app-body {
+    --pvt-navbar-width-condense: var(--rlc-app-navbar-width-condense, 28rem);
+
+    &--navbar-condense {
+      --pvt-navbar-padding: var(--rls-sizing-x8) var(--rls-sizing-x2);
     }
   }
 }

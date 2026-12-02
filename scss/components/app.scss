@@ -1,9 +1,9 @@
 // Rolster Technology App Component
-// v3.1.0
+// v3.2.1
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 25/Nov/2026
+// Updated: 02/Dic/2026
 
 * {
   scrollbar-width: thin;
@@ -14,7 +14,7 @@
   &-body {
     --pvt-navbar-dimension: 0rem;
     --pvt-navbar-width: var(--rlc-app-navbar-width, 160rem);
-    --pvt-navbar-width-condense: 36rem;
+    --pvt-navbar-width-condense: var(--rlc-app-navbar-width-condense, 36rem);
     --pvt-navbar-snackbar: var(--pvt-navbar-width);
 
     display: flex;
@@ -221,7 +221,7 @@
           position: absolute;
           top: 50%;
           left: 100%;
-          margin-left: var(--rls-sizing-x4);
+          margin-left: var(--rls-sizing-x10);
           padding: var(--rls-sizing-x4);
           border-radius: var(--rls-sizing-x2);
           pointer-events: none;
@@ -232,6 +232,32 @@
           opacity: var(--pvt-tooltip-opacity);
           transition: opacity 200ms 0ms var(--rls-deceleration-curve);
           transition-delay: var(--pvt-tooltip-transition-delay);
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 641px) and (max-width: 1280px) {
+  .rls-app-body {
+    --pvt-navbar-width-condense: var(--rlc-app-navbar-width-condense, 24rem);
+  }
+
+  .rls-app-body--navbar-condense {
+    .rls-app-navbar {
+      &__body {
+        padding: var(--rlc-app-navbar-body-padding, var(--rls-sizing-x3));
+      }
+
+      &__menu {
+        row-gap: var(--rls-sizing-x6);
+      }
+
+      &__option {
+        padding: var(--rls-sizing-x3);
+
+        & > span {
+          margin-left: var(--rls-sizing-x7);
         }
       }
     }
