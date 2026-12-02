@@ -1,9 +1,9 @@
 // Rolster Technology FieldList Component
-// v1.8.8
+// v1.8.9
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 23/Nov/2026
+// Updated: 02/Dec/2026
 
 .rls-field-list {
   --pvt-control-pointer-events: initial;
@@ -118,6 +118,7 @@
     bottom: initial;
     left: 0rem;
     width: 100%;
+    min-width: var(--rlc-field-list-suggestions-min-width, 0rem);
     height: var(--pvt-list-height);
     max-height: var(--pvt-list-max-height);
     visibility: hidden;
