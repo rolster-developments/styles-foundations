@@ -292,6 +292,12 @@ building a custom cell that must match the table.
 | `datatable_cell_control()` | layout of a control cell: centered, fixed width and reduced avatar, image and switch   |
 | `datatable_cell_styles()`  | the `--truncated`, `--control` and `--actions` cell modifiers and their inner elements |
 
+The column widths of a datatable are set with `.rls-datatable-col-2-5` …
+`.rls-datatable-col-100`, which write `--rlc-datatable-col`, the flex basis of a
+title, cell or data, and `.rls-datatable-col`, which grows into the remaining
+width. They never use `!important`; a custom width is an inline
+`--rlc-datatable-col` on the cell.
+
 ```scss
 @use '@rolster/styles-foundations/scss/utilities/layout' as layout;
 

@@ -1,9 +1,9 @@
 // Rolster Technology Datatable Component
-// v2.13.0
+// v2.14.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 25/Nov/2026
+// Updated: 07/Dic/2026
 
 @mixin datatable_cell_vars() {
   --rlc-field-box-body-background: transparent;
@@ -248,6 +248,7 @@
 
     position: relative;
     display: flex;
+    flex: var(--rlc-datatable-col-grow, 0) 1 var(--rlc-datatable-col, auto);
     box-sizing: border-box;
     min-width: 0;
     min-height: var(--pvt-datatable-title-height);
@@ -337,6 +338,7 @@
 
     position: relative;
     display: flex;
+    flex: var(--rlc-datatable-col-grow, 0) 1 var(--rlc-datatable-col, auto);
     box-sizing: border-box;
     min-width: 0;
     min-height: var(--pvt-datatable-cell-height);
@@ -480,4 +482,181 @@
     --rlc-ballot-subtitle-font-size: var(--rls-tiny-font-size);
     --rlc-ballot-subtitle-line-height: var(--rls-tiny-line-height);
   }
+}
+
+.rls-datatable-col {
+  --rlc-datatable-col: 0rem;
+  --rlc-datatable-col-grow: 1;
+}
+
+.rls-datatable-col-2-5 {
+  --rlc-datatable-col: 2.5%;
+}
+
+.rls-datatable-col-5 {
+  --rlc-datatable-col: 5%;
+}
+
+.rls-datatable-col-7-5 {
+  --rlc-datatable-col: 7.5%;
+}
+
+.rls-datatable-col-10 {
+  --rlc-datatable-col: 10%;
+}
+
+.rls-datatable-col-12-5 {
+  --rlc-datatable-col: 12.5%;
+}
+
+.rls-datatable-col-15 {
+  --rlc-datatable-col: 15%;
+}
+
+.rls-datatable-col-16 {
+  --rlc-datatable-col: 16.66%;
+}
+
+.rls-datatable-col-17-5 {
+  --rlc-datatable-col: 17.5%;
+}
+
+.rls-datatable-col-20 {
+  --rlc-datatable-col: 20%;
+}
+
+.rls-datatable-col-22-5 {
+  --rlc-datatable-col: 22.5%;
+}
+
+.rls-datatable-col-25 {
+  --rlc-datatable-col: 25%;
+}
+
+.rls-datatable-col-27-5 {
+  --rlc-datatable-col: 27.5%;
+}
+
+.rls-datatable-col-30 {
+  --rlc-datatable-col: 30%;
+}
+
+.rls-datatable-col-32-5 {
+  --rlc-datatable-col: 32.5%;
+}
+
+.rls-datatable-col-33 {
+  --rlc-datatable-col: 33.33%;
+}
+
+.rls-datatable-col-35 {
+  --rlc-datatable-col: 35%;
+}
+
+.rls-datatable-col-37-5 {
+  --rlc-datatable-col: 37.5%;
+}
+
+.rls-datatable-col-40 {
+  --rlc-datatable-col: 40%;
+}
+
+.rls-datatable-col-42-5 {
+  --rlc-datatable-col: 42.5%;
+}
+
+.rls-datatable-col-45 {
+  --rlc-datatable-col: 45%;
+}
+
+.rls-datatable-col-47-5 {
+  --rlc-datatable-col: 47.5%;
+}
+
+.rls-datatable-col-50 {
+  --rlc-datatable-col: 50%;
+}
+
+.rls-datatable-col-52-5 {
+  --rlc-datatable-col: 52.5%;
+}
+
+.rls-datatable-col-55 {
+  --rlc-datatable-col: 55%;
+}
+
+.rls-datatable-col-57-5 {
+  --rlc-datatable-col: 57.5%;
+}
+
+.rls-datatable-col-60 {
+  --rlc-datatable-col: 60%;
+}
+
+.rls-datatable-col-62-5 {
+  --rlc-datatable-col: 62.5%;
+}
+
+.rls-datatable-col-65 {
+  --rlc-datatable-col: 65%;
+}
+
+.rls-datatable-col-66 {
+  --rlc-datatable-col: 66.66%;
+}
+
+.rls-datatable-col-67-5 {
+  --rlc-datatable-col: 67.5%;
+}
+
+.rls-datatable-col-70 {
+  --rlc-datatable-col: 70%;
+}
+
+.rls-datatable-col-72-5 {
+  --rlc-datatable-col: 72.5%;
+}
+
+.rls-datatable-col-75 {
+  --rlc-datatable-col: 75%;
+}
+
+.rls-datatable-col-77-5 {
+  --rlc-datatable-col: 77.5%;
+}
+
+.rls-datatable-col-80 {
+  --rlc-datatable-col: 80%;
+}
+
+.rls-datatable-col-82-5 {
+  --rlc-datatable-col: 82.5%;
+}
+
+.rls-datatable-col-85 {
+  --rlc-datatable-col: 85%;
+}
+
+.rls-datatable-col-87-5 {
+  --rlc-datatable-col: 87.5%;
+}
+
+.rls-datatable-col-90 {
+  --rlc-datatable-col: 90%;
+}
+
+.rls-datatable-col-92-5 {
+  --rlc-datatable-col: 92.5%;
+}
+
+.rls-datatable-col-95 {
+  --rlc-datatable-col: 95%;
+}
+
+.rls-datatable-col-97-5 {
+  --rlc-datatable-col: 97.5%;
+}
+
+.rls-datatable-col-100 {
+  --rlc-datatable-col: 100%;
 }
