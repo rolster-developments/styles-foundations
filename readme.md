@@ -298,6 +298,16 @@ title, cell or data, and `.rls-datatable-col`, which grows into the remaining
 width. They never use `!important`; a custom width is an inline
 `--rlc-datatable-col` on the cell.
 
+Below 640px a datatable inside an `.rls-datatable-stack` ancestor lays every
+record out as a card: the head disappears, the cells wrap to their own line
+with a `.rls-datatable-label` span shown as their caption, and the floating
+cell becomes the footer. The `.rls-datatable-media`, `.rls-datatable-title`
+and `.rls-datatable-toggle` cells form the first line, a
+`.rls-datatable-tag` cell drops to the line below them at its own width, and
+a `.rls-datatable-state` cell turns its checkbox into a chip that only shows
+while checked. The `--rlc-datatable-stack-*` tokens tune the gaps, padding,
+border, radius and colors of the card.
+
 ```scss
 @use '@rolster/styles-foundations/scss/utilities/layout' as layout;
 

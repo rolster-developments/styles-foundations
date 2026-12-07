@@ -1,5 +1,5 @@
 // Rolster Technology Datatable Component
-// v2.14.0
+// v2.15.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -481,6 +481,185 @@
     --rlc-ballot-subtitle-letter-spacing: var(--rls-tiny-letter-spacing);
     --rlc-ballot-subtitle-font-size: var(--rls-tiny-font-size);
     --rlc-ballot-subtitle-line-height: var(--rls-tiny-line-height);
+  }
+}
+
+.rls-datatable .rls-datatable-label {
+  display: none;
+}
+
+@media screen and (max-width: 640px) {
+  .rls-datatable-stack .rls-datatable {
+    --pvt-datatable-stack-gap: var(
+      --rlc-datatable-stack-gap,
+      var(--rls-sizing-x3)
+    );
+    --pvt-datatable-stack-column-gap: var(
+      --rlc-datatable-stack-column-gap,
+      var(--rls-sizing-x3)
+    );
+    --pvt-datatable-stack-padding: var(
+      --rlc-datatable-stack-padding,
+      var(--rls-sizing-x5) var(--rls-sizing-x6)
+    );
+    --pvt-datatable-stack-border: var(
+      --rlc-datatable-stack-border,
+      var(--rls-app-border-1-200)
+    );
+    --pvt-datatable-stack-radius: var(
+      --rlc-datatable-stack-radius,
+      var(--rls-sizing-x6)
+    );
+    --pvt-datatable-stack-state-background: var(
+      --rlc-datatable-stack-state-background,
+      var(--rls-app-color-100)
+    );
+    --pvt-datatable-stack-state-color: var(
+      --rlc-datatable-stack-state-color,
+      var(--rls-app-color-800)
+    );
+    --pvt-datatable-stack-label-color: var(
+      --rlc-datatable-stack-label-color,
+      var(--rls-app-color-600)
+    );
+
+    .rls-datatable__head {
+      display: none;
+    }
+
+    .rls-datatable__body {
+      row-gap: var(--rlc-datatable-stack-rows-gap, var(--rls-sizing-x4));
+    }
+
+    .rls-datatable__record {
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: var(--pvt-datatable-stack-column-gap);
+      padding: var(--pvt-datatable-stack-padding);
+      border: var(--pvt-datatable-stack-border);
+      border-radius: var(--pvt-datatable-stack-radius);
+
+      &::before {
+        content: '';
+        flex: 0 0 100%;
+        height: 0rem;
+        order: -3;
+      }
+    }
+
+    .rls-datatable__cell {
+      --rlc-datatable-justify-content: space-between;
+
+      flex: 1 1 100%;
+      min-width: 0rem;
+      max-width: none;
+      min-height: var(--rlc-datatable-stack-cell-height, var(--rls-sizing-x10));
+      margin-top: var(--pvt-datatable-stack-gap);
+      padding: 0rem;
+    }
+
+    .rls-datatable-media,
+    .rls-datatable-title,
+    .rls-datatable-toggle {
+      --rlc-datatable-justify-content: flex-start;
+
+      min-height: var(--pvt-datatable-cell-height);
+      margin-top: 0rem;
+    }
+
+    .rls-datatable-media {
+      --rlc-poster-width: auto;
+
+      flex: 0 0 auto;
+      order: -6;
+    }
+
+    .rls-datatable-title {
+      flex: 1 1 0rem;
+      order: -5;
+    }
+
+    .rls-datatable-toggle {
+      --rlc-datatable-justify-content: flex-end;
+
+      flex: 0 0 var(--pvt-datatable-control-width);
+      order: -4;
+      margin-left: auto;
+    }
+
+    .rls-datatable-tag {
+      --rlc-datatable-justify-content: flex-start;
+      --rlc-poster-width: auto;
+
+      flex: 0 0 auto;
+      order: -2;
+      min-width: 0rem;
+      max-width: none;
+    }
+
+    .rls-datatable__cell--control {
+      justify-content: var(--rlc-datatable-justify-content);
+    }
+
+    .rls-datatable-state {
+      --rlc-datatable-justify-content: flex-start;
+      --rlc-datatable-cell-gap: var(--rls-sizing-x1);
+      --rlc-checkbox-dimension: var(--rls-sizing-x8);
+
+      flex: 0 0 auto;
+      order: -1;
+      padding: 0rem var(--rls-sizing-x3) 0rem var(--rls-sizing-x2);
+      border-radius: var(--rls-sizing-x5);
+      color: var(--pvt-datatable-stack-state-color);
+      background: var(--pvt-datatable-stack-state-background);
+      font-size: var(--rls-overline-font-size);
+      font-weight: var(--rls-font-weight-semibold);
+      letter-spacing: var(--rls-overline-letter-spacing);
+
+      &:not(:has(.rls-checkbox--checked)) {
+        display: none;
+      }
+
+      .rls-checkbox {
+        --rlc-icon-color: currentColor;
+
+        display: flex;
+        border: none;
+        background: transparent;
+      }
+
+      .rls-datatable-label {
+        color: inherit;
+      }
+    }
+
+    .rls-datatable-label {
+      display: block;
+      flex: 0 0 auto;
+      color: var(--pvt-datatable-stack-label-color);
+      font-size: var(--rls-overline-font-size);
+      font-weight: var(--rls-font-weight-medium);
+      letter-spacing: var(--rls-overline-letter-spacing);
+      line-height: var(--rls-overline-line-height);
+    }
+
+    .rls-datatable__cell + .rls-datatable__cell {
+      padding-left: 0rem;
+    }
+
+    .rls-datatable__floating {
+      position: static;
+      flex: 0 0 100%;
+      order: 1;
+      height: auto;
+      justify-content: flex-end;
+      margin-top: var(--pvt-datatable-stack-gap);
+      padding: 0rem;
+      border: none;
+      background: transparent;
+      transform: none;
+      transition: none;
+    }
   }
 }
 
