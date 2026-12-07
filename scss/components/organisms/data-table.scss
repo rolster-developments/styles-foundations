@@ -1,5 +1,5 @@
 // Rolster Technology Datatable Component
-// v2.15.0
+// v2.17.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -512,15 +512,27 @@
     );
     --pvt-datatable-stack-state-background: var(
       --rlc-datatable-stack-state-background,
-      var(--rls-app-color-100)
+      color-mix(in srgb, var(--rls-theme-color-500) 8%, transparent)
     );
     --pvt-datatable-stack-state-color: var(
       --rlc-datatable-stack-state-color,
-      var(--rls-app-color-800)
+      var(--rls-theme-color-500)
     );
     --pvt-datatable-stack-label-color: var(
       --rlc-datatable-stack-label-color,
       var(--rls-app-color-600)
+    );
+    --pvt-datatable-stack-value-font-size: var(
+      --rlc-datatable-stack-value-font-size,
+      var(--rls-overline-font-size)
+    );
+    --pvt-datatable-stack-value-line-height: var(
+      --rlc-datatable-stack-value-line-height,
+      var(--rls-overline-line-height)
+    );
+    --pvt-datatable-stack-value-letter-spacing: var(
+      --rlc-datatable-stack-value-letter-spacing,
+      var(--rls-overline-letter-spacing)
     );
 
     .rls-datatable__head {
@@ -550,6 +562,7 @@
     .rls-datatable__cell {
       --rlc-datatable-justify-content: space-between;
 
+      font-size: var(--pvt-datatable-stack-value-font-size);
       flex: 1 1 100%;
       min-width: 0rem;
       max-width: none;
@@ -565,6 +578,12 @@
 
       min-height: var(--pvt-datatable-cell-height);
       margin-top: 0rem;
+    }
+
+    .rls-datatable-media,
+    .rls-datatable-tag,
+    .rls-datatable-title {
+      font-size: var(--pvt-datatable-font-size);
     }
 
     .rls-datatable-media {
@@ -633,14 +652,20 @@
       }
     }
 
+    .rls-datatable-label,
+    .rls-datatable-value {
+      flex: 0 1 auto;
+      min-width: 0rem;
+      font-size: var(--pvt-datatable-stack-value-font-size);
+      line-height: var(--pvt-datatable-stack-value-line-height);
+      letter-spacing: var(--pvt-datatable-stack-value-letter-spacing);
+    }
+
     .rls-datatable-label {
       display: block;
       flex: 0 0 auto;
       color: var(--pvt-datatable-stack-label-color);
-      font-size: var(--rls-overline-font-size);
       font-weight: var(--rls-font-weight-medium);
-      letter-spacing: var(--rls-overline-letter-spacing);
-      line-height: var(--rls-overline-line-height);
     }
 
     .rls-datatable__cell + .rls-datatable__cell {
