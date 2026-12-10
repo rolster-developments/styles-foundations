@@ -1,5 +1,5 @@
 // Rolster Technology FieldList Component
-// v1.8.9
+// v1.9.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -125,7 +125,10 @@
     pointer-events: none;
     z-index: -1;
     overflow: hidden;
-    padding-bottom: var(--rls-sizing-x6);
+    padding-bottom: var(
+      --rlc-field-list-suggestions-padding-bottom,
+      var(--rls-sizing-x6)
+    );
 
     &--portal {
       --pvt-list-height: 0rem;
@@ -197,7 +200,10 @@
       max-height: var(--pvt-list-body-max-height);
       flex-direction: column;
       align-items: center;
-      row-gap: var(--rls-sizing-x6);
+      row-gap: var(
+        --rlc-field-list-suggestions-body-gap,
+        var(--rls-sizing-x6)
+      );
       box-sizing: border-box;
       opacity: var(--pvt-list-opacity);
       overflow: hidden;

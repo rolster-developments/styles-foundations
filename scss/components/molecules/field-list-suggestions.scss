@@ -1,9 +1,9 @@
 // Rolster Technology FieldListSuggestions Component
-// v1.2.1
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 20/Nov/2026
+// Updated: 09/Dic/2026
 
 .rls-field-list__ul {
   &__search {
@@ -24,7 +24,7 @@
     margin-bottom: var(--rls-sizing-x1);
     background: var(--rls-app-color-100);
     border-radius: var(--rls-sizing-x4);
-    padding: var(--rls-sizing-x4);
+    padding: var(--rlc-field-list-search-padding, var(--rls-sizing-x4));
     box-sizing: border-box;
 
     button {
@@ -75,14 +75,29 @@
 }
 
 .rls-field-list__suggestions__header {
-  padding: var(--rls-sizing-x4) var(--rls-sizing-x4) var(--rls-sizing-x2);
+  padding: var(
+    --rlc-field-list-suggestions-header-padding,
+    var(--rls-sizing-x4) var(--rls-sizing-x8) var(--rls-sizing-x2)
+  );
   box-sizing: border-box;
   color: var(--rls-app-color-900);
-  font-size: var(--rls-label-font-size);
+  font-size: var(
+    --rlc-field-list-suggestions-header-font-size,
+    var(--rls-label-font-size)
+  );
   font-weight: var(--rls-font-weight-bold);
-  letter-spacing: var(--rls-label-letter-spacing);
-  line-height: var(--rls-label-line-height);
-  border-bottom: var(--rls-app-border-1-200);
+  letter-spacing: var(
+    --rlc-field-list-suggestions-header-letter-spacing,
+    var(--rls-label-letter-spacing)
+  );
+  line-height: var(
+    --rlc-field-list-suggestions-header-line-height,
+    var(--rls-label-line-height)
+  );
+  border-bottom: var(
+    --rlc-field-list-suggestions-header-border,
+    var(--rls-app-border-1-200)
+  );
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

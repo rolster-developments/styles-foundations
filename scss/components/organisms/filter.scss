@@ -1,21 +1,15 @@
 // Rolster Technology Filter Component
-// v1.0.0
+// v1.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 17/Nov/2026
-// Updated: 17/Nov/2026
+// Updated: 09/Dic/2026
 
 .rls-filter {
   --pvt-filter-gap: var(--rlc-filter-gap, var(--rls-sizing-x2));
-  --pvt-filter-font-size: var(
-    --rlc-filter-font-size,
-    var(--rls-label-font-size)
-  );
-  --pvt-filter-letter-spacing: var(
-    --rlc-filter-letter-spacing,
-    var(--rls-label-letter-spacing)
-  );
-  --pvt-filter-color: var(--rlc-filter-color, var(--rls-app-color-700));
+  --pvt-filter-font-size: var(--rlc-filter-font-size, inherit);
+  --pvt-filter-letter-spacing: var(--rlc-filter-letter-spacing, inherit);
+  --pvt-filter-color: var(--rlc-filter-color, inherit);
   --pvt-filter-color-active: var(
     --rlc-filter-color-active,
     var(--rls-theme-color-300)
@@ -135,6 +129,41 @@
 
 .rls-filter__panel {
   --pvt-filter-panel-width: var(--rlc-filter-panel-width, 140rem);
+
+  --rlc-field-list-suggestions-header-border: none;
+}
+
+.rls-field-list__suggestions.rls-filter__panel[rls-context='datatable'],
+.rls-datatable .rls-field-list__suggestions.rls-filter__panel {
+  --pvt-ballot-title-font-size: var(--rls-caption-font-size);
+  --pvt-ballot-title-letter-spacing: var(--rls-caption-letter-spacing);
+  --pvt-ballot-title-line-height: var(--rls-caption-line-height);
+  --pvt-ballot-subtitle-font-size: var(--rls-overline-font-size);
+  --pvt-ballot-subtitle-letter-spacing: var(--rls-overline-letter-spacing);
+  --pvt-ballot-subtitle-line-height: var(--rls-overline-line-height);
+  --pvt-action-font-size: var(--rls-caption-font-size);
+  --pvt-action-letter-spacing: var(--rls-caption-letter-spacing);
+
+  --rlc-field-list-element-padding: var(--rls-sizing-x1);
+  --rlc-field-list-search-padding: var(--rls-sizing-x3);
+  --rlc-field-list-suggestions-body-gap: var(--rls-sizing-x3);
+  --rlc-field-list-suggestions-padding-bottom: var(--rls-sizing-x3);
+  --rlc-field-list-suggestions-header-font-size: var(--rls-caption-font-size);
+  --rlc-field-list-suggestions-header-letter-spacing: var(
+    --rls-caption-letter-spacing
+  );
+  --rlc-field-list-suggestions-header-line-height: var(
+    --rls-caption-line-height
+  );
+  --rlc-field-list-suggestions-header-padding: var(--rls-sizing-x3)
+    var(--rls-sizing-x7) var(--rls-sizing-x1);
+  --rlc-input-font-size: var(--rls-caption-font-size);
+  --rlc-input-height: var(--rls-sizing-x10);
+
+  .rls-field-list__ballot {
+    --rlc-ballot-padding: var(--rls-sizing-x2);
+    --rlc-ballot-component-row-gap: var(--rls-sizing-x1);
+  }
 }
 
 @media screen and (min-width: 481px) {
