@@ -1,9 +1,51 @@
 // Rolster Technology App Component
-// v1.5.0
+// v1.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 25/Nov/2026
+// Updated: 11/Dec/2026
+
+& {
+  --rls-app-background-content: color-mix(
+    in srgb,
+    var(--rls-neutral-color-200) 40%,
+    var(--rls-neutral-color-050)
+  );
+  --rls-app-background-alternate: color-mix(
+    in srgb,
+    var(--rls-neutral-color-100) 2.5%,
+    var(--rls-neutral-color-050)
+  );
+  --rls-app-background-contrasted: var(--rls-neutral-color-200);
+}
+
+&[app-theme='dim'] {
+  --rls-app-background-content: color-mix(
+    in srgb,
+    var(--rls-neutral-color-700) 40%,
+    var(--rls-neutral-color-900)
+  );
+  --rls-app-background-alternate: color-mix(
+    in srgb,
+    var(--rls-neutral-color-800) 40%,
+    var(--rls-app-color-050)
+  );
+  --rls-app-background-contrasted: var(--rls-neutral-color-700);
+}
+
+&[app-theme='dark'] {
+  --rls-app-background-content: color-mix(
+    in srgb,
+    var(--rls-neutral-color-800) 60%,
+    var(--rls-neutral-color-950)
+  );
+  --rls-app-background-alternate: color-mix(
+    in srgb,
+    var(--rls-neutral-color-900) 40%,
+    var(--rls-app-color-050)
+  );
+  --rls-app-background-contrasted: var(--rls-neutral-color-800);
+}
 
 * {
   scrollbar-color: var(--rls-app-color-300) var(--rls-app-color-100);
