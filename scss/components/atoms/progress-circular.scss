@@ -1,9 +1,9 @@
 // Rolster Technology ProgressCircular Component
-// v1.2.1
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 26/Oct/2026
+// Updated: 14/Dec/2026
 
 .rls-progress-circular {
   --pvt-dimension: var(
@@ -31,8 +31,18 @@
     stroke-linecap: round;
     stroke-dasharray: 1, 74.4;
     stroke-dashoffset: 0;
-    animation: progress-circular-circle 1350ms var(--rls-standard-curve)
+    animation: progress-circular-classic 1350ms var(--rls-standard-curve)
       infinite;
+  }
+
+  &--breathe &__circle {
+    stroke-dasharray: 75.4;
+    stroke-dashoffset: 71.6;
+    transform-origin: center;
+    transform-box: fill-box;
+    animation:
+      progress-circular-breathe-dash 1400ms var(--rls-standard-curve) infinite,
+      progress-circular-breathe-turn 1400ms var(--rls-standard-curve) infinite;
   }
 
   &[rls-size='small'] {
@@ -49,7 +59,7 @@
   }
 }
 
-@keyframes progress-circular-circle {
+@keyframes progress-circular-classic {
   0% {
     stroke-dasharray: 1, 74.4;
     stroke-dashoffset: 0;
@@ -61,7 +71,50 @@
   }
 
   100% {
-    stroke-dasharray: 53, 22.4;
-    stroke-dashoffset: -73;
+    stroke-dasharray: 1, 74.4;
+    stroke-dashoffset: -74.4;
+  }
+}
+
+@keyframes progress-circular-breathe-dash {
+  0% {
+    stroke-dashoffset: 71.6;
+  }
+
+  50% {
+    stroke-dashoffset: 18.85;
+  }
+
+  100% {
+    stroke-dashoffset: 71.6;
+  }
+}
+
+@keyframes progress-circular-breathe-turn {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(90deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rls-progress-circular {
+    &__svg {
+      animation-duration: 3200ms;
+    }
+
+    &__circle,
+    &--breathe &__circle {
+      stroke-dasharray: 53, 22.4;
+      stroke-dashoffset: 0;
+      animation: none;
+    }
   }
 }
