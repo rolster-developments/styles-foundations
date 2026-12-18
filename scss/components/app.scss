@@ -1,9 +1,9 @@
 // Rolster Technology App Component
-// v3.2.1
+// v3.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 02/Dic/2026
+// Updated: 18/Dic/2026
 
 * {
   scrollbar-width: thin;
@@ -322,6 +322,8 @@
       left: 0rem;
       width: var(--pvt-navbar-dimension);
       height: var(--rls-html-max-height);
+      padding-top: env(safe-area-inset-top, 0rem);
+      padding-bottom: env(safe-area-inset-bottom, 0rem);
       z-index: var(--rls-elevation-raised);
       transform: var(--pvt-content-transform);
       transition: transform var(--pvt-duration) 0ms var(--pvt-curve);

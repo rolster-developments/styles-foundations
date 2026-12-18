@@ -1,9 +1,9 @@
 // Rolster Technology Snackbar Component
-// v1.1.2
+// v1.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 19/Nov/2026
+// Updated: 18/Dic/2026
 
 .rls-snackbar {
   --pvt-duration-enter: var(
@@ -26,7 +26,7 @@
   width: auto;
   max-width: 240rem;
   height: auto;
-  bottom: 0rem;
+  bottom: env(safe-area-inset-bottom, 0rem);
   column-gap: var(--rls-sizing-x6);
   padding: var(--rls-sizing-x6);
   box-sizing: border-box;

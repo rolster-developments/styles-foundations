@@ -1,9 +1,9 @@
 // Rolster Technology Notifications Component
-// v1.1.2
+// v1.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 18/Jun/2026
-// Updated: 19/Nov/2026
+// Updated: 18/Dic/2026
 
 .rls-notifications {
   position: fixed;
@@ -13,7 +13,7 @@
   flex-direction: column;
   row-gap: var(--rls-sizing-x4);
   right: var(--rls-sizing-x8);
-  bottom: var(--rls-sizing-x8);
+  bottom: calc(var(--rls-sizing-x8) + env(safe-area-inset-bottom, 0rem));
   z-index: var(--rls-elevation-notification);
   pointer-events: none;
   border-radius: var(--rls-sizing-x6);
