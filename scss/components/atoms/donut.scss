@@ -1,0 +1,47 @@
+// Rolster Technology Donut Component
+// v1.0.1
+// @license MIT
+// Author: Rolster Developers
+// Created: 18/Dic/2026
+// Updated: 18/Dic/2026
+
+.rls-donut {
+  --pvt-dimension: var(--rlc-donut-dimension, var(--rls-sizing-x40));
+  --pvt-stroke-width: var(--rlc-donut-stroke, 4px);
+
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--pvt-dimension);
+  height: var(--pvt-dimension);
+  box-sizing: border-box;
+
+  &__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  &__background,
+  &__segment {
+    r: calc(18px - var(--pvt-stroke-width) / 2);
+    fill: none;
+    stroke-width: var(--pvt-stroke-width);
+    stroke-linecap: butt;
+  }
+
+  &__background {
+    stroke: var(--rlc-donut-background, var(--rls-app-color-200));
+  }
+
+  &__segment {
+    stroke: var(--rls-theme-background-300);
+    transition:
+      stroke-dasharray 320ms var(--rls-standard-curve),
+      stroke-dashoffset 320ms var(--rls-standard-curve);
+  }
+
+  &[rls-size='small'] {
+    --pvt-dimension: var(--rlc-donut-dimension, var(--rls-sizing-x32));
+  }
+}

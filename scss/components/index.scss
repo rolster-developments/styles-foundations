@@ -1,9 +1,9 @@
 // Rolster Technology Design System Components
-// v1.0.0
+// v1.1.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 28/May/2026
+// Updated: 18/Dic/2026
 
 @use 'sass:meta';
 
@@ -20,6 +20,7 @@
 @include meta.load-css('atoms/button-option');
 @include meta.load-css('atoms/check-box');
 @include meta.load-css('atoms/chip');
+@include meta.load-css('atoms/donut');
 @include meta.load-css('atoms/icon');
 @include meta.load-css('atoms/image');
 @include meta.load-css('atoms/input');
