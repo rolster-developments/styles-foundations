@@ -8,40 +8,40 @@
 @use 'helpers' as helpers;
 
 body {
-  --rls-app-color-950: var(--rls-project-color-950, #152132);
+  --rls-app-color-950: var(--rls-project-color-950, #041425);
 
-  --rls-app-color-900: var(--rls-project-color-900, #1d293b);
+  --rls-app-color-900: var(--rls-project-color-900, #0d1c2d);
 
-  --rls-app-color-800: var(--rls-project-color-800, #2c394c);
+  --rls-app-color-800: var(--rls-project-color-800, #233144);
 
-  --rls-app-color-700: var(--rls-project-color-700, #404d61);
+  --rls-app-color-700: var(--rls-project-color-700, #3a485b);
 
-  --rls-app-color-600: var(--rls-project-color-600, #5a6474);
+  --rls-app-color-600: var(--rls-project-color-600, #535f72);
 
-  --rls-app-color-500: var(--rls-project-color-500, #757d8a);
+  --rls-app-color-500: var(--rls-project-color-500, #6b7586);
 
-  --rls-app-color-400: var(--rls-project-color-400, #9ba1ab);
+  --rls-app-color-400: var(--rls-project-color-400, #89919e);
 
-  --rls-app-color-300: var(--rls-project-color-300, #c3c7ce);
+  --rls-app-color-300: var(--rls-project-color-300, #c3c7cd);
 
-  --rls-app-color-200: var(--rls-project-color-200, #e1e3e6);
+  --rls-app-color-200: var(--rls-project-color-200, #e1e2e5);
 
-  --rls-app-color-100: var(--rls-project-color-100, #f8f8f8);
+  --rls-app-color-100: var(--rls-project-color-100, #f3f3f4);
 
   --rls-app-color-050: var(--rls-project-color-050, #ffffff);
 
   @include helpers.rolster-theme(
     'standard',
-    #152132,
-    #1d293b,
-    #2c394c,
-    #404d61,
-    #5a6474,
-    #757d8a,
-    #9ba1ab,
-    #c3c7ce,
-    #e1e3e6,
-    #f8f8f8,
+    #041425,
+    #0d1c2d,
+    #233144,
+    #3a485b,
+    #535f72,
+    #6b7586,
+    #89919e,
+    #c3c7cd,
+    #e1e2e5,
+    #f3f3f4,
     #ffffff
   );
 
@@ -303,48 +303,48 @@ body {
   &[app-theme='dim'] {
     --rls-app-color-950: var(--rls-project-color-950, #ffffff);
 
-    --rls-app-color-900: var(--rls-project-color-900, #f8f8f8);
+    --rls-app-color-900: var(--rls-project-color-900, #f3f3f4);
 
-    --rls-app-color-800: var(--rls-project-color-800, #e1e3e6);
+    --rls-app-color-800: var(--rls-project-color-800, #e7e8ea);
 
-    --rls-app-color-700: var(--rls-project-color-700, #c3c7ce);
+    --rls-app-color-700: var(--rls-project-color-700, #d8dade);
 
-    --rls-app-color-600: var(--rls-project-color-600, #9ba1ab);
+    --rls-app-color-600: var(--rls-project-color-600, #c3c7cd);
 
-    --rls-app-color-500: var(--rls-project-color-500, #757d8a);
+    --rls-app-color-500: var(--rls-project-color-500, #8f96a3);
 
-    --rls-app-color-400: var(--rls-project-color-400, #5b697e);
+    --rls-app-color-400: var(--rls-project-color-400, #6e7888);
 
-    --rls-app-color-300: var(--rls-project-color-300, #4c596e);
+    --rls-app-color-300: var(--rls-project-color-300, #4e5a6e);
 
-    --rls-app-color-200: var(--rls-project-color-200, #414e62);
+    --rls-app-color-200: var(--rls-project-color-200, #3a485b);
 
-    --rls-app-color-100: var(--rls-project-color-100, #354255);
+    --rls-app-color-100: var(--rls-project-color-100, #283648);
 
-    --rls-app-color-050: var(--rls-project-color-050, #2f3c4f);
+    --rls-app-color-050: var(--rls-project-color-050, #1a293b);
   }
 
   &[app-theme='dark'] {
     --rls-app-color-950: var(--rls-project-color-950, #ffffff);
 
-    --rls-app-color-900: var(--rls-project-color-900, #f8f8f8);
+    --rls-app-color-900: var(--rls-project-color-900, #f3f3f4);
 
-    --rls-app-color-800: var(--rls-project-color-800, #e1e3e6);
+    --rls-app-color-800: var(--rls-project-color-800, #e7e8ea);
 
-    --rls-app-color-700: var(--rls-project-color-700, #c3c7ce);
+    --rls-app-color-700: var(--rls-project-color-700, #d8dade);
 
-    --rls-app-color-600: var(--rls-project-color-600, #9ba1ab);
+    --rls-app-color-600: var(--rls-project-color-600, #c3c7cd);
 
-    --rls-app-color-500: var(--rls-project-color-500, #757d8a);
+    --rls-app-color-500: var(--rls-project-color-500, #89919e);
 
-    --rls-app-color-400: var(--rls-project-color-400, #5a6474);
+    --rls-app-color-400: var(--rls-project-color-400, #606b7d);
 
-    --rls-app-color-300: var(--rls-project-color-300, #404d61);
+    --rls-app-color-300: var(--rls-project-color-300, #3a485b);
 
-    --rls-app-color-200: var(--rls-project-color-200, #2c394c);
+    --rls-app-color-200: var(--rls-project-color-200, #283648);
 
-    --rls-app-color-100: var(--rls-project-color-100, #1d293b);
+    --rls-app-color-100: var(--rls-project-color-100, #122032);
 
-    --rls-app-color-050: var(--rls-project-color-050, #152132);
+    --rls-app-color-050: var(--rls-project-color-050, #041425);
   }
 }

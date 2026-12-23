@@ -104,7 +104,13 @@ file from the constants at its top and keeps only the six header lines of the
 existing file, so bump the version and date there before running it.
 
 - `APP` holds the eleven greys of the `--rls-app-color-*` scale for `light`,
-  `dim` and `dark`, from `950` to `050`, written as literals.
+  `dim` and `dark`, from `950` to `050`, written as literals. Since
+  23/Dic/2026 they sit on the Material 3 tones (CIELAB L\*) with the slate hue
+  of 270°: light 6 · 10 · 20 · 30 · 40 · 49 · 60 · 80 · 90 · 96 · 100 from
+  `950` to `050`, dark 100 · 96 · 92 · 87 · 80 · 60 · 45 · 30 · 22 · 12 · 6,
+  and dim is dark with its four surfaces lifted ten tones (16 · 22 · 30 · 38)
+  and `400`/`500` at 50 and 62. Dark is no longer a mirror of light: `500`
+  reaches 4.5 as text on `050` in the three modes.
 - `THEMES` lists the eighteen palettes in file order. `secondary` and
   `tertiary` carry `'scheme'` instead of a hex: `scheme()` derives their base
   from the `600` step of `primary` (`SECONDARY_CHROMA`, `TERTIARY_CHROMA`,

@@ -1,5 +1,5 @@
 # Rolster Technology Colors SCSS
-# v1.4.0
+# v1.5.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
@@ -38,16 +38,16 @@ CHROMA = [
 
 APP = {
     'light': [
-        '#152132', '#1d293b', '#2c394c', '#404d61', '#5a6474', '#757d8a',
-        '#9ba1ab', '#c3c7ce', '#e1e3e6', '#f8f8f8', '#ffffff',
+        '#041425', '#0d1c2d', '#233144', '#3a485b', '#535f72', '#6b7586',
+        '#89919e', '#c3c7cd', '#e1e2e5', '#f3f3f4', '#ffffff',
     ],
     'dim': [
-        '#ffffff', '#f8f8f8', '#e1e3e6', '#c3c7ce', '#9ba1ab', '#757d8a',
-        '#5b697e', '#4c596e', '#414e62', '#354255', '#2f3c4f',
+        '#ffffff', '#f3f3f4', '#e7e8ea', '#d8dade', '#c3c7cd', '#8f96a3',
+        '#6e7888', '#4e5a6e', '#3a485b', '#283648', '#1a293b',
     ],
     'dark': [
-        '#ffffff', '#f8f8f8', '#e1e3e6', '#c3c7ce', '#9ba1ab', '#757d8a',
-        '#5a6474', '#404d61', '#2c394c', '#1d293b', '#152132',
+        '#ffffff', '#f3f3f4', '#e7e8ea', '#d8dade', '#c3c7cd', '#89919e',
+        '#606b7d', '#3a485b', '#283648', '#122032', '#041425',
     ],
 }
 

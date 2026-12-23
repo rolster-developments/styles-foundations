@@ -191,7 +191,10 @@ contrast of 4.5 on their surfaces, hover included, `main` 4.5 on
 palettes in the three modes.
 
 The application chrome is separate from the theme: `--rls-app-color-050` …
-`--rls-app-color-950` follow `app-theme` on their own and each one falls back
+`--rls-app-color-950` are a slate neutral on the Material 3 tones (`050` the
+page, `100` and `200` soft surfaces and borders, `400` disabled text, `500`
+secondary text with 4.5 on `050`, `600` body text, `900` titles), with dark
+and dim scales of their own instead of a mirror of light. They follow `app-theme` on their own and each one falls back
 to a `--rls-project-color-*` override, which is the supported way of rebranding
 without forking the pack. The same override is read in every mode, so a value
 meant for one of them must be declared under its `app-theme` selector:
