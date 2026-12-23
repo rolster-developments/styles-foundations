@@ -1,0 +1,18 @@
+// Rolster Technology App Component
+// v1.0.0
+// @license MIT
+// Author: Rolster Developers
+// Created: 23/Dic/2026
+// Updated: 23/Dic/2026
+
+.rls-app {
+  &-toolbar {
+    background: var(--rls-app-color-050);
+    border-bottom: var(--rls-app-border-1-200);
+
+    & + .rls-app-page__content {
+      padding: calc(var(--pvt-toolbar-height) + var(--rls-sizing-x8))
+        var(--rls-sizing-x8) 0rem var(--rls-sizing-x8);
+    }
+  }
+}
