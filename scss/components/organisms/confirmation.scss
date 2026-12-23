@@ -1,5 +1,5 @@
 // Rolster Technology Confirmation Component
-// v1.6.0
+// v1.7.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -78,8 +78,8 @@
     box-sizing: border-box;
     z-index: var(--rls-elevation-floating);
     border-radius: var(--rls-sizing-x4);
-    background: var(--rls-app-color-050);
-    box-shadow: var(--rls-app-shadow-1);
+    background: var(--rls-surface-container-high);
+    box-shadow: var(--rls-shadow-level-3);
     transform: var(--pvt-component-transform);
     transition:
       opacity var(--pvt-duration) 0ms var(--pvt-curve),

@@ -1,5 +1,5 @@
 // Rolster Technology App Component
-// v3.4.0
+// v3.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -45,7 +45,7 @@
     height: var(--pvt-header-height);
     box-sizing: border-box;
     z-index: var(--rls-elevation-navigation);
-    background: var(--rlc-app-header-background, var(--rls-app-color-050));
+    background: var(--rlc-app-header-background, var(--rls-surface));
 
     & + .rls-app-page,
     & + .rls-app-content {
@@ -61,7 +61,7 @@
     padding: 0rem;
     overflow: auto;
     box-sizing: border-box;
-    background: var(--rlc-app-content-background, var(--rls-app-color-050));
+    background: var(--rlc-app-content-background, var(--rls-surface));
   }
 
   &-page {

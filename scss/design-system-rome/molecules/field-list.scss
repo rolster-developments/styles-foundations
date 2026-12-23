@@ -1,5 +1,5 @@
 // Rolster Technology Field List Component
-// v1.7.0
+// v1.8.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
@@ -33,7 +33,7 @@
     border-radius: var(--rls-sizing-x4);
 
     &:hover {
-      background: var(--rls-app-color-100);
+      background: var(--rls-surface-container-highest);
     }
 
     &:not(:hover):focus {

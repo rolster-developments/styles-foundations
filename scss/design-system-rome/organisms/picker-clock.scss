@@ -1,5 +1,5 @@
 // Rolster Technology Picker Clock Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
@@ -7,7 +7,10 @@
 
 .rls-picker-clock {
   border-radius: var(--rlc-picker-clock-radius, var(--rls-sizing-x6));
-  background: var(--rlc-picker-clock-background, var(--rls-app-color-050));
+  background: var(
+    --rlc-picker-clock-background,
+    var(--rls-surface-container-lowest)
+  );
 
   &__title {
     &__value {
@@ -38,6 +41,6 @@
 
   &__plate {
     border: var(--rls-app-border-1-200);
-    background: var(--rls-app-color-100);
+    background: var(--rls-surface-container-highest);
   }
 }

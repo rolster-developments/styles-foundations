@@ -1,5 +1,5 @@
 // Rolster Technology Accordion Component
-// v1.1.0
+// v1.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 29/Abr/2026
@@ -21,7 +21,7 @@
   }
 
   &__content {
-    background: var(--rls-app-color-050);
+    background: var(--rls-surface-container-lowest);
     border-radius: 0rem 0rem var(--rls-sizing-x6) var(--rls-sizing-x6);
   }
 

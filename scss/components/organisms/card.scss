@@ -1,5 +1,5 @@
 // Rolster Technology Card Component
-// v1.5.0
+// v1.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -7,11 +7,21 @@
 
 .rls-card {
   --rlc-divider-background: var(--rls-app-color-300);
-  --pvt-background: var(--rlc-card-background, var(--rls-app-color-050));
+  --pvt-background: var(
+    --rlc-card-background,
+    var(--rls-surface-container-low)
+  );
+  --pvt-box-shadow: var(--rlc-card-box-shadow, var(--rls-shadow-level-1));
   --pvt-content-gap: var(--rlc-card-content-gap, var(--rls-sizing-x4));
   --pvt-content-padding: var(--rlc-card-content-padding, var(--rls-sizing-x8));
 
   background: var(--pvt-background);
+  box-shadow: var(--pvt-box-shadow);
+
+  &--outline {
+    --pvt-background: var(--rlc-card-background, var(--rls-surface));
+    --pvt-box-shadow: var(--rlc-card-box-shadow, none);
+  }
 
   &[rls-theme] {
     --rlc-divider-background: var(--rls-theme-outline-variant);

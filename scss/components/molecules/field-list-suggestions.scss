@@ -1,5 +1,5 @@
 // Rolster Technology FieldListSuggestions Component
-// v1.5.0
+// v1.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -22,7 +22,7 @@
     width: calc(100% - var(--rls-sizing-x8));
     margin-top: var(--rls-sizing-x2);
     margin-bottom: var(--rls-sizing-x1);
-    background: var(--rls-app-color-100);
+    background: var(--rls-surface-container-highest);
     border-radius: var(--rls-sizing-x4);
     padding: var(--rlc-field-list-search-padding, var(--rls-sizing-x4));
     box-sizing: border-box;

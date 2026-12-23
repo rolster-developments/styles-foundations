@@ -1,5 +1,5 @@
 // Rolster Technology Notifications Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 18/Jun/2026
@@ -48,8 +48,8 @@
   box-sizing: border-box;
   border-radius: var(--rls-sizing-x6);
   border-left: var(--rls-border-4) solid var(--rls-theme-outline);
-  box-shadow: var(--rls-app-shadow-center-8);
-  background: var(--rls-app-color-050);
+  box-shadow: var(--rls-shadow-level-3);
+  background: var(--rls-surface-container-high);
   opacity: 0;
   transform: translateX(calc(100% + var(--rls-sizing-x8)));
   transition:

@@ -1,5 +1,5 @@
 // Rolster Technology PickerDate Component
-// v2.3.0
+// v2.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -17,7 +17,9 @@
   background: var(--rlc-picker-date-background, transparent);
 
   &__header {
-    --rlc-picker-selector-title-background: var(--rls-app-color-200);
+    --rlc-picker-selector-title-background: var(
+      --rls-surface-container-highest
+    );
 
     display: flex;
     flex-direction: column;

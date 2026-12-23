@@ -1,5 +1,5 @@
 // Rolster Technology Themes Foundations
-// v6.3.0
+// v6.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 03/Mar/2022
@@ -71,6 +71,8 @@
   --rls-theme-outline: var(--rls-#{$theme}-color-600);
 
   --rls-theme-outline-variant: var(--rls-#{$theme}-color-200);
+
+  --rls-theme-inverse-main: var(--rls-#{$theme}-color-300);
 }
 
 @mixin rolster-theme-dark($theme) {
@@ -129,6 +131,8 @@
   --rls-theme-outline: var(--rls-#{$theme}-color-400);
 
   --rls-theme-outline-variant: var(--rls-#{$theme}-color-900);
+
+  --rls-theme-inverse-main: var(--rls-#{$theme}-color-700);
 }
 
 @mixin rolster-theme-dim($theme) {
@@ -212,6 +216,8 @@ body {
 
   @include rolster-theme('primary');
   @include rolster-theme-light('primary');
+
+  --rls-surface-tint: var(--rls-theme-main);
 
   --rls-app-backdrop-filter: rgba(255, 255, 255, 0.6);
 

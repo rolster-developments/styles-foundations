@@ -1,5 +1,5 @@
 // Rolster Technology App Component
-// v3.3.0
+// v3.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 20/Mar/2018
@@ -8,12 +8,12 @@
 .rls-app {
   &-page {
     &__content {
-      background: var(--rls-app-color-050);
+      background: var(--rls-surface);
     }
   }
   &-navbar {
-    --pvt-background: var(--rls-app-color-100);
-    --pvt-background-option-hover: var(--rls-app-color-100);
+    --pvt-background: var(--rls-surface-container-low);
+    --pvt-background-option-hover: var(--rls-surface-container-high);
 
     padding: 0rem;
     transition: width 280ms var(--rls-acceleration-curve);
@@ -50,7 +50,7 @@
   }
 
   &-toolbar {
-    background: var(--rls-app-color-050);
+    background: var(--rls-surface);
     border-bottom: var(--rls-app-border-1-200);
 
     & + .rls-app-page__content {

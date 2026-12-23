@@ -111,6 +111,12 @@ existing file, so bump the version and date there before running it.
   and dim is dark with its four surfaces lifted ten tones (16 · 22 · 30 · 38)
   and `400`/`500` at 50 and 62. Dark is no longer a mirror of light: `500`
   reaches 4.5 as text on `050` in the three modes.
+- `SURFACES` holds the Material 3 surface roles as tones (CIELAB L*) per
+  mode; `tone_to_hex` renders them on the slate hue of `app` and
+  `surface_block` writes them next to the app scale. `SURFACE_PAIRS` lists the
+  text pairs the check verifies at 4.5. Components take a tier plus a
+  `--rls-shadow-level-*`from`elevations.scss`; the old `--rls-app-shadow-\*`
+  are aliases and should not gain new uses.
 - `THEMES` lists the eighteen palettes in file order. `secondary` and
   `tertiary` carry `'scheme'` instead of a hex: `scheme()` derives their base
   from the `600` step of `primary` (`SECONDARY_CHROMA`, `TERTIARY_CHROMA`,

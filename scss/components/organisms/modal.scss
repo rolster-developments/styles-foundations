@@ -1,9 +1,9 @@
 // Rolster Technology Modal Component
-// v1.4.2
+// v1.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 24/Nov/2026
+// Updated: 23/Dic/2026
 
 .rls-modal {
   --pvt-duration-enter: var(
@@ -63,7 +63,8 @@
     z-index: var(--rls-elevation-raised);
     border-radius: var(--rls-sizing-x4);
     outline: none;
-    background: var(--rlc-modal-background, var(--rls-app-color-050));
+    background: var(--rlc-modal-background, var(--rls-surface-container-high));
+    box-shadow: var(--rls-shadow-level-3);
     transform: var(--pvt-component-transform);
     transition:
       opacity var(--pvt-duration) 0ms var(--pvt-curve),
@@ -93,21 +94,21 @@
 .rls-modal-date {
   --rlc-modal-background: transparent;
   --rlc-modal-max-width: 150rem;
-  --rlc-picker-date-background: var(--rls-app-color-050);
+  --rlc-picker-date-background: var(--rls-surface-container-high);
   --rlc-picker-date-radius: var(--rls-sizing-x4);
 }
 
 .rls-modal-date-range {
   --rlc-modal-background: transparent;
   --rlc-modal-max-width: 150rem;
-  --rlc-picker-date-range-background: var(--rls-app-color-050);
+  --rlc-picker-date-range-background: var(--rls-surface-container-high);
   --rlc-picker-date-range-radius: var(--rls-sizing-x4);
 }
 
 .rls-modal-clock {
   --rlc-modal-background: transparent;
   --rlc-modal-max-width: 150rem;
-  --rlc-picker-clock-background: var(--rls-app-color-050);
+  --rlc-picker-clock-background: var(--rls-surface-container-high);
   --rlc-picker-clock-radius: var(--rls-sizing-x4);
   --rlc-picker-clock-padding: var(--rls-sizing-x4) 0rem;
 }
@@ -115,6 +116,6 @@
 .rls-modal-color {
   --rlc-modal-background: transparent;
   --rlc-modal-max-width: 150rem;
-  --rlc-picker-color-background: var(--rls-app-color-050);
+  --rlc-picker-color-background: var(--rls-surface-container-high);
   --rlc-picker-color-radius: var(--rls-sizing-x4);
 }

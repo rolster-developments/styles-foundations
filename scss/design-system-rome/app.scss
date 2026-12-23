@@ -1,50 +1,14 @@
 // Rolster Technology App Component
-// v1.7.0
+// v1.8.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
 // Updated: 23/Dic/2026
 
 & {
-  --rls-app-background-content: color-mix(
-    in srgb,
-    var(--rls-neutral-color-200) 40%,
-    var(--rls-neutral-color-050)
-  );
-  --rls-app-background-alternate: color-mix(
-    in srgb,
-    var(--rls-neutral-color-100) 2.5%,
-    var(--rls-neutral-color-050)
-  );
-  --rls-app-background-contrasted: var(--rls-neutral-color-200);
-}
-
-&[app-theme='dim'] {
-  --rls-app-background-content: color-mix(
-    in srgb,
-    var(--rls-neutral-color-700) 40%,
-    var(--rls-neutral-color-900)
-  );
-  --rls-app-background-alternate: color-mix(
-    in srgb,
-    var(--rls-neutral-color-800) 40%,
-    var(--rls-app-color-050)
-  );
-  --rls-app-background-contrasted: var(--rls-neutral-color-700);
-}
-
-&[app-theme='dark'] {
-  --rls-app-background-content: color-mix(
-    in srgb,
-    var(--rls-neutral-color-800) 60%,
-    var(--rls-neutral-color-950)
-  );
-  --rls-app-background-alternate: color-mix(
-    in srgb,
-    var(--rls-neutral-color-900) 40%,
-    var(--rls-app-color-050)
-  );
-  --rls-app-background-contrasted: var(--rls-neutral-color-800);
+  --rls-app-background-content: var(--rls-surface);
+  --rls-app-background-alternate: var(--rls-surface-container-low);
+  --rls-app-background-contrasted: var(--rls-surface-container-highest);
 }
 
 * {
@@ -53,7 +17,7 @@
 
 .rls-app {
   &-body {
-    background: var(--rls-app-color-050);
+    background: var(--rls-surface);
   }
 
   &-header {
@@ -62,12 +26,12 @@
 
   &-page {
     &__content {
-      background: var(--rls-app-color-050);
+      background: var(--rls-surface);
     }
   }
 
   &-navbar {
-    --pvt-background: var(--rls-app-color-100);
+    --pvt-background: var(--rls-surface-container-low);
     --pvt-background-option-hover: color-mix(
       in srgb,
       var(--rls-app-color-200) 80%,
@@ -107,7 +71,7 @@
   }
 
   &-toolbar {
-    background: var(--rls-app-color-050);
+    background: var(--rls-surface);
     border-bottom: var(--rls-app-border-1-200);
 
     & + .rls-app-page__content {
@@ -122,7 +86,7 @@
     .rls-app-navbar__option > span {
       border: var(--rls-app-border-1-200);
       color: var(--rls-app-color-600);
-      background: var(--rls-app-color-050);
+      background: var(--rls-surface-container-lowest);
       box-shadow: 0px 8px 24px -4px rgba(27, 46, 94, 0.08);
     }
   }

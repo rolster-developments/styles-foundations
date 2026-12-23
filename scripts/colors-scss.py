@@ -1,5 +1,5 @@
 # Rolster Technology Colors SCSS
-# v1.5.0
+# v1.6.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
@@ -56,6 +56,45 @@ SCHEME_STEP = 600
 SECONDARY_CHROMA = 0.4
 TERTIARY_CHROMA = 0.7
 TERTIARY_ROTATION = 60
+
+SURFACE_HUE = 270
+SURFACE_CHROMA = 13.3
+
+SURFACES = {
+    'light': {
+        'surface': 98, 'surface-dim': 87, 'surface-bright': 98,
+        'surface-container-lowest': 100, 'surface-container-low': 96,
+        'surface-container': 94, 'surface-container-high': 92,
+        'surface-container-highest': 90,
+        'on-surface': 10, 'on-surface-variant': 30,
+        'inverse-surface': 20, 'inverse-on-surface': 95,
+    },
+    'dark': {
+        'surface': 6, 'surface-dim': 6, 'surface-bright': 24,
+        'surface-container-lowest': 4, 'surface-container-low': 10,
+        'surface-container': 12, 'surface-container-high': 17,
+        'surface-container-highest': 22,
+        'on-surface': 90, 'on-surface-variant': 80,
+        'inverse-surface': 90, 'inverse-on-surface': 20,
+    },
+    'dim': {
+        'surface': 16, 'surface-dim': 16, 'surface-bright': 34,
+        'surface-container-lowest': 14, 'surface-container-low': 20,
+        'surface-container': 22, 'surface-container-high': 27,
+        'surface-container-highest': 32,
+        'on-surface': 90, 'on-surface-variant': 80,
+        'inverse-surface': 90, 'inverse-on-surface': 20,
+    },
+}
+
+SURFACE_PAIRS = [
+    ('on-surface', 'surface'), ('on-surface', 'surface-dim'), ('on-surface', 'surface-bright'),
+    ('on-surface', 'surface-container-lowest'), ('on-surface', 'surface-container-low'),
+    ('on-surface', 'surface-container'), ('on-surface', 'surface-container-high'),
+    ('on-surface', 'surface-container-highest'),
+    ('on-surface-variant', 'surface'), ('on-surface-variant', 'surface-container-highest'),
+    ('inverse-on-surface', 'inverse-surface'),
+]
 
 THEMES = [
     ('standard', APP['light']),
@@ -154,6 +193,50 @@ def to_hex(lightness: float, chroma: float, hue: float) -> str:
     return '#%02x%02x%02x' % tuple(max(0, min(255, round(channel * 255))) for channel in rgb)
 
 
+def lab_to_rgb(tone: float, chroma: float, hue: float) -> tuple[float, float, float]:
+    a = chroma * math.cos(math.radians(hue))
+    b = chroma * math.sin(math.radians(hue))
+
+    fy = (tone + 16) / 116
+    fx = fy + a / 500
+    fz = fy - b / 200
+
+    def inverse(value: float) -> float:
+        return value ** 3 if value ** 3 > 0.008856 else (value - 16 / 116) / 7.787
+
+    x, y, z = inverse(fx) * 0.95047, inverse(fy), inverse(fz) * 1.08883
+
+    return (
+        3.2404542 * x - 1.5371385 * y - 0.4985314 * z,
+        -0.9692660 * x + 1.8760108 * y + 0.0415560 * z,
+        0.0556434 * x - 0.2040259 * y + 1.0572252 * z,
+    )
+
+
+def tone_to_hex(tone: float) -> str:
+    if tone >= 100:
+        return '#ffffff'
+
+    chroma = 0.0 if tone >= 97 else SURFACE_CHROMA if tone <= 35 else SURFACE_CHROMA * (97 - tone) / 62
+
+    while chroma > 0 and not in_gamut(lab_to_rgb(tone, chroma, SURFACE_HUE)):
+        chroma -= 0.25
+
+    rgb = (encoded(max(0.0, min(1.0, channel))) for channel in lab_to_rgb(tone, chroma, SURFACE_HUE))
+
+    return '#%02x%02x%02x' % tuple(max(0, min(255, round(channel * 255))) for channel in rgb)
+
+
+def surface_block(mode: str, indent: str) -> list[str]:
+    lines = []
+
+    for role, tone in SURFACES[mode].items():
+        lines.append(f'{indent}--rls-{role}: {tone_to_hex(tone)};')
+        lines.append('')
+
+    return lines
+
+
 def ramp(base: str) -> tuple[int, list[str]]:
     lightness, chroma, hue = to_oklch(base)
     anchor = min(range(len(STEPS)), key=lambda i: abs(LADDER[i] - lightness))
@@ -204,6 +287,7 @@ def theme_block(name: str, colors: list[str]) -> list[str]:
 def render(header: list[str]) -> str:
     lines = header + ['', "@use 'helpers' as helpers;", '', 'body {']
     lines += app_block('light', '  ')
+    lines += surface_block('light', '  ')
 
     for name, source in THEMES:
         colors = source if isinstance(source, list) else ramp(base_of(name, source))[1]
@@ -212,6 +296,7 @@ def render(header: list[str]) -> str:
     for mode in ('dim', 'dark'):
         lines += [f"  &[app-theme='{mode}'] {{"]
         lines += app_block(mode, '    ')
+        lines += surface_block(mode, '    ')
         lines[-1:] = ['  }', '']
 
     lines[-1:] = ['}']
@@ -256,6 +341,14 @@ def contrast_failures() -> list[str]:
         pairs = [(front, back, None, CONTRAST) for front, back in PAIRS]
         pairs.append(('main', 'app-color-050', APP[mode][-1], CONTRAST))
         pairs.append(('accent', 'app-color-050', APP[mode][-1], CONTRAST_GRAPHIC))
+
+        surfaces = {role: tone_to_hex(tone) for role, tone in SURFACES[mode].items()}
+
+        for front, back in SURFACE_PAIRS:
+            value = contrast(surfaces[front], surfaces[back])
+
+            if value < CONTRAST:
+                failures.append(f'{mode:<6}{"surfaces":<12}{front} on {back}: {value:.2f}, minimum {CONTRAST}')
 
         for name, source in THEMES:
             colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))[1]))

@@ -1,5 +1,5 @@
 // Rolster Technology ButtonToggle Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -76,7 +76,7 @@
       overflow-y: auto;
       overflow-x: hidden;
       z-index: var(--rls-elevation-raised);
-      background: var(--rls-app-color-050);
+      background: var(--rls-surface-container-lowest);
       border: var(--rls-border-1) solid var(--rls-theme-outline);
       transform: var(--rlc-button-toggle-ul-transform);
       transform-origin: 0% 0%;
@@ -105,7 +105,7 @@
         appearance: none;
 
         &:hover {
-          background: var(--rls-app-color-100);
+          background: var(--rls-surface-container-high);
           color: var(--rls-app-color-900);
         }
 

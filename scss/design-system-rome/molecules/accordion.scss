@@ -1,17 +1,17 @@
 // Rolster Technology Accordion Component
-// v1.4.0
+// v1.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
 // Updated: 23/Dic/2026
 
 .rls-accordion {
-  --pvt-background: var(--rls-app-color-050);
+  --pvt-background: var(--rls-surface-container-lowest);
   --pvt-border: var(--rls-border-1) solid
     color-mix(in srgb, var(--rls-theme-outline) 24%, transparent);
   --pvt-divider: var(--rls-border-1) solid
     color-mix(in srgb, var(--rls-theme-outline) 24%, transparent);
-  --pvt-header-background: var(--rls-app-color-050);
+  --pvt-header-background: var(--rls-surface-container-lowest);
   --pvt-header-hover-background: color-mix(
     in srgb,
     var(--rls-theme-main) 8%,
@@ -43,7 +43,7 @@
   }
 
   &--disabled {
-    --pvt-header-background: var(--rls-app-color-100);
-    --pvt-header-hover-background: var(--rls-app-color-100);
+    --pvt-header-background: var(--rls-surface-container-high);
+    --pvt-header-hover-background: var(--rls-surface-container-high);
   }
 }

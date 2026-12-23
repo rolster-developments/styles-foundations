@@ -1,12 +1,18 @@
 // Rolster Technology Elevations Foundations
-// v5.0.1
+// v5.1.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 20/Mar/2018
-// Updated: 11/Dic/2026
+// Updated: 23/Dic/2026
 
 body {
   --rls-app-shadow-color: rgba(169, 169, 175, 0.6);
+
+  --rls-shadow-rgb: 169, 169, 175;
+
+  --rls-shadow-umbra: 0.24;
+
+  --rls-shadow-penumbra: 0.12;
 
   --rls-elevation-backdrop: 1;
 
@@ -26,37 +32,57 @@ body {
 
   --rls-elevation-notification: 48;
 
-  --rls-app-shadow-1:
-    0px 4px 8px -6px rgba(169, 169, 175, 0.03),
-    0px 16px 8px -4px rgba(169, 169, 175, 0.03);
+  --rls-shadow-level-0: none;
 
-  --rls-app-shadow-2: 0px 8px 24px -4px rgba(169, 169, 175, 0.12);
+  --rls-shadow-level-1:
+    0px 1px 2px 0px rgba(var(--rls-shadow-rgb), var(--rls-shadow-umbra)),
+    0px 1px 3px 1px rgba(var(--rls-shadow-rgb), var(--rls-shadow-penumbra));
 
-  --rls-app-shadow-center-2: 0px 0px 2px 0px var(--rls-app-shadow-color);
+  --rls-shadow-level-2:
+    0px 1px 2px 0px rgba(var(--rls-shadow-rgb), var(--rls-shadow-umbra)),
+    0px 2px 6px 2px rgba(var(--rls-shadow-rgb), var(--rls-shadow-penumbra));
 
-  --rls-app-shadow-center-4: 0px 0px 4px 0px var(--rls-app-shadow-color);
+  --rls-shadow-level-3:
+    0px 1px 3px 0px rgba(var(--rls-shadow-rgb), var(--rls-shadow-umbra)),
+    0px 4px 8px 3px rgba(var(--rls-shadow-rgb), var(--rls-shadow-penumbra));
 
-  --rls-app-shadow-center-6: 0px 0px 6px 0px var(--rls-app-shadow-color);
+  --rls-shadow-level-4:
+    0px 2px 3px 0px rgba(var(--rls-shadow-rgb), var(--rls-shadow-umbra)),
+    0px 6px 10px 4px rgba(var(--rls-shadow-rgb), var(--rls-shadow-penumbra));
 
-  --rls-app-shadow-center-8: 0px 0px 8px 0px var(--rls-app-shadow-color);
+  --rls-shadow-level-5:
+    0px 4px 4px 0px rgba(var(--rls-shadow-rgb), var(--rls-shadow-umbra)),
+    0px 8px 12px 6px rgba(var(--rls-shadow-rgb), var(--rls-shadow-penumbra));
+
+  --rls-app-shadow-1: var(--rls-shadow-level-1);
+
+  --rls-app-shadow-2: var(--rls-shadow-level-2);
+
+  --rls-app-shadow-center-2: var(--rls-shadow-level-1);
+
+  --rls-app-shadow-center-4: var(--rls-shadow-level-2);
+
+  --rls-app-shadow-center-6: var(--rls-shadow-level-3);
+
+  --rls-app-shadow-center-8: var(--rls-shadow-level-3);
 }
 
 body[app-theme='dark'] {
   --rls-app-shadow-color: rgb(98, 111, 155, 0.6);
 
-  --rls-app-shadow-1:
-    0px 4px 8px -6px rgba(50, 44, 47, 0.03),
-    0px 16px 8px -4px rgba(50, 44, 47, 0.03);
+  --rls-shadow-rgb: 14, 13, 24;
 
-  --rls-app-shadow-2: 0px 8px 24px -4px rgba(50, 44, 47, 0.12);
+  --rls-shadow-umbra: 0.4;
+
+  --rls-shadow-penumbra: 0.2;
 }
 
 body[app-theme='dim'] {
   --rls-app-shadow-color: rgba(14, 13, 24, 0.55);
 
-  --rls-app-shadow-1:
-    0px 4px 8px -6px rgba(14, 13, 24, 0.14),
-    0px 16px 8px -4px rgba(14, 13, 24, 0.14);
+  --rls-shadow-rgb: 14, 13, 24;
 
-  --rls-app-shadow-2: 0px 8px 24px -4px rgba(14, 13, 24, 0.36);
+  --rls-shadow-umbra: 0.4;
+
+  --rls-shadow-penumbra: 0.2;
 }

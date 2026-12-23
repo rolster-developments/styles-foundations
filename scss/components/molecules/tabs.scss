@@ -1,9 +1,9 @@
 // Rolster Technology Tabs Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 11/Nov/2026
+// Updated: 23/Dic/2026
 
 .rls-tabs {
   --pvt-children-font-color: var(--rls-app-color-800);
@@ -66,7 +66,7 @@
     &--active {
       color: var(--pvt-children-font-color);
       font-weight: var(--rls-font-weight-bold);
-      background: var(--rls-app-color-050);
+      background: var(--rls-surface-container-lowest);
     }
 
     &--disabled {
