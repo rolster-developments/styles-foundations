@@ -1,9 +1,9 @@
 // Rolster Technology Alert Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 22/Nov/2026
+// Updated: 23/Dic/2026
 
 .rls-alert {
   --pvt-icon-background: var(--rls-app-color-100);
@@ -18,11 +18,11 @@
   }
 
   &[rls-theme] {
-    --pvt-icon-background: var(--rls-theme-gradient-300);
-    --pvt-icon-color: var(--rls-theme-font-color-300);
+    --pvt-icon-background: var(--rls-theme-gradient-400);
+    --pvt-icon-color: var(--rls-theme-on-main);
     --pvt-content-font-color: var(--rls-app-color-600);
 
-    background: color-mix(in srgb, var(--rls-theme-color-500) 8%, transparent);
+    background: color-mix(in srgb, var(--rls-theme-main) 8%, transparent);
     border: var(--rls-border-1) solid transparent;
   }
 

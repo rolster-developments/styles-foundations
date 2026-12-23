@@ -1,9 +1,9 @@
 // Rolster Technology YearPicker Component
-// v1.0.1
+// v1.1.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 31/Jul/2026
-// Updated: 01/Ago/2026
+// Updated: 23/Dic/2026
 
 .rls-picker-year {
   &__header {
@@ -17,12 +17,12 @@
 
   &__element {
     &--selected {
-      --pvt-component-font-color: var(--rls-theme-color-600);
+      --pvt-component-font-color: var(--rls-theme-on-container);
     }
 
     &--focused {
-      --pvt-component-background: var(--rls-theme-gradient-300);
-      --pvt-component-font-color: var(--rls-theme-color-050);
+      --pvt-component-background: var(--rls-theme-gradient-400);
+      --pvt-component-font-color: var(--rls-theme-on-main);
     }
   }
 }

@@ -1,9 +1,9 @@
 // Rolster Technology Themes Foundations
-// v6.1.0
+// v6.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 03/Mar/2022
-// Updated: 23/Nov/2026
+// Updated: 23/Dic/2026
 
 @mixin rolster-app-border($width, $token) {
   --rls-app-border-#{$width}-#{$token}: var(--rls-border-#{$width}) solid
@@ -53,6 +53,24 @@
   --rls-theme-gradient-300: var(--rls-#{$theme}-gradient-500);
 
   --rls-theme-gradient-400: var(--rls-#{$theme}-gradient-700);
+
+  --rls-theme-main: var(--rls-#{$theme}-color-700);
+
+  --rls-theme-main-hover: var(--rls-#{$theme}-color-800);
+
+  --rls-theme-on-main: var(--rls-#{$theme}-color-050);
+
+  --rls-theme-container: var(--rls-#{$theme}-color-100);
+
+  --rls-theme-container-hover: var(--rls-#{$theme}-color-200);
+
+  --rls-theme-on-container: var(--rls-#{$theme}-color-800);
+
+  --rls-theme-accent: var(--rls-#{$theme}-color-600);
+
+  --rls-theme-outline: var(--rls-#{$theme}-color-600);
+
+  --rls-theme-outline-variant: var(--rls-#{$theme}-color-200);
 }
 
 @mixin rolster-theme-dark($theme) {
@@ -93,6 +111,24 @@
   --rls-theme-gradient-300: var(--rls-#{$theme}-gradient-400);
 
   --rls-theme-gradient-400: var(--rls-#{$theme}-gradient-300);
+
+  --rls-theme-main: var(--rls-#{$theme}-color-300);
+
+  --rls-theme-main-hover: var(--rls-#{$theme}-color-200);
+
+  --rls-theme-on-main: var(--rls-#{$theme}-color-950);
+
+  --rls-theme-container: var(--rls-#{$theme}-color-800);
+
+  --rls-theme-container-hover: var(--rls-#{$theme}-color-700);
+
+  --rls-theme-on-container: var(--rls-#{$theme}-color-100);
+
+  --rls-theme-accent: var(--rls-#{$theme}-color-400);
+
+  --rls-theme-outline: var(--rls-#{$theme}-color-400);
+
+  --rls-theme-outline-variant: var(--rls-#{$theme}-color-900);
 }
 
 @mixin rolster-theme-dim($theme) {
@@ -104,6 +140,12 @@
     var(--rls-#{$theme}-color-800);
 
   --rls-theme-gradient-100: var(--rls-#{$theme}-gradient-800);
+
+  --rls-theme-container: var(--rls-#{$theme}-color-700);
+
+  --rls-theme-container-hover: var(--rls-#{$theme}-color-800);
+
+  --rls-theme-outline-variant: var(--rls-#{$theme}-color-800);
 }
 
 @mixin rolster-theme($theme) {

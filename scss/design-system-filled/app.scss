@@ -1,5 +1,5 @@
 // Rolster Technology App Component
-// v3.3.0
+// v3.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 23/Abr/2026
@@ -31,9 +31,9 @@
     box-sizing: border-box;
 
     &[rls-theme] {
-      --pvt-background-content: var(--rls-theme-background-500);
-      --pvt-background-option: var(--rls-theme-background-400);
-      --pvt-option-font-color: var(--rls-theme-font-color-400);
+      --pvt-background-content: var(--rls-theme-main-hover);
+      --pvt-background-option: var(--rls-theme-main);
+      --pvt-option-font-color: var(--rls-theme-on-main);
     }
 
     &__content {
@@ -48,8 +48,8 @@
 
       &:hover,
       &--active {
-        color: var(--rls-theme-font-color-200);
-        background: var(--rls-theme-background-100);
+        color: var(--rls-theme-on-container);
+        background: var(--rls-theme-container);
       }
     }
   }

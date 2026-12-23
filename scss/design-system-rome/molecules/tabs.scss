@@ -1,9 +1,9 @@
 // Rolster Technology Tabs Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 22/Nov/2026
+// Updated: 23/Dic/2026
 
 .rls-tabs {
   --pvt-background: var(--rls-app-color-100);
@@ -29,13 +29,9 @@
   }
 
   &[rls-theme] {
-    --pvt-background: color-mix(
-      in srgb,
-      var(--rls-theme-color-500) 8%,
-      transparent
-    );
+    --pvt-background: color-mix(in srgb, var(--rls-theme-main) 8%, transparent);
     --pvt-border: var(--rls-border-1) solid transparent;
-    --pvt-children-font-color: var(--rls-theme-color-500);
+    --pvt-children-font-color: var(--rls-theme-main);
   }
 
   &[rls-size='small'] {

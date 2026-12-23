@@ -1,9 +1,9 @@
 // Rolster Technology Datatable Component
-// v2.17.1
+// v2.18.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 07/Dic/2026
+// Updated: 23/Dic/2026
 
 @mixin datatable_cell_vars() {
   --rlc-field-box-body-background: transparent;
@@ -512,11 +512,11 @@
     );
     --pvt-datatable-stack-state-background: var(
       --rlc-datatable-stack-state-background,
-      color-mix(in srgb, var(--rls-theme-color-500) 8%, transparent)
+      color-mix(in srgb, var(--rls-theme-main) 8%, transparent)
     );
     --pvt-datatable-stack-state-color: var(
       --rlc-datatable-stack-state-color,
-      var(--rls-theme-color-500)
+      var(--rls-theme-main)
     );
     --pvt-datatable-stack-label-color: var(
       --rlc-datatable-stack-label-color,

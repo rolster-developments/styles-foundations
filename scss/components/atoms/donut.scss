@@ -1,9 +1,9 @@
 // Rolster Technology Donut Component
-// v1.0.1
+// v1.1.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 18/Dic/2026
-// Updated: 18/Dic/2026
+// Updated: 23/Dic/2026
 
 .rls-donut {
   --pvt-dimension: var(--rlc-donut-dimension, var(--rls-sizing-x40));
@@ -35,7 +35,7 @@
   }
 
   &__segment {
-    stroke: var(--rls-theme-background-300);
+    stroke: var(--rls-theme-accent);
     transition:
       stroke-dasharray 320ms var(--rls-standard-curve),
       stroke-dashoffset 320ms var(--rls-standard-curve);

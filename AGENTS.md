@@ -116,8 +116,11 @@ existing file, so bump the version and date there before running it.
 To change a chromatic palette, change its base hex. To add one, add its tuple
 to `THEMES` and the name to `$rolster-themes` and to the `rolster-border-token`
 list in `scss/foundations/themes.scss`. `npm run colors:check` exits 1 when
-`colors.scss` differs from what the script would write; run it before
-committing a change to either file.
+`colors.scss` differs from what the script would write, or when a pair of
+theme roles falls below its minimum contrast (4.5 for text, 3 for `accent`);
+run it before committing a change to either file. The steps of each role are
+read from the `rolster-theme-light`, `-dark` and `-dim` mixins of
+`themes.scss`, and the text pairs are the `PAIRS` list of the script.
 
 `LADDER` and `CHROMA` are the per-step means measured on the thirteen chromatic
 palettes that existed before the OKLCH regeneration of 20/Nov/2026; they are

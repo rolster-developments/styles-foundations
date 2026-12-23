@@ -1,14 +1,18 @@
 // Rolster Technology Card Component
-// v1.4.1
+// v1.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 23/Abr/2026
-// Updated: 07/Ago/2026
+// Updated: 23/Dic/2026
 
 .rls-card {
   border-radius: var(--rlc-card-radius, var(--rls-sizing-x6));
 
   &[rls-theme] {
-    --pvt-background: var(--rls-theme-background-100);
+    --pvt-background: color-mix(
+      in srgb,
+      var(--rls-theme-main) 8%,
+      var(--rls-app-color-050)
+    );
   }
 }

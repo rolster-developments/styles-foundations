@@ -1,9 +1,9 @@
 // Rolster Technology Badge Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 11/Dec/2026
+// Updated: 23/Dic/2026
 
 .rls-badge {
   --pvt-font-color: var(--rlc-badge-font-color, var(--rls-app-color-050));
@@ -16,12 +16,12 @@
   border-radius: var(--rlc-badge-radius, calc(var(--pvt-dimension) / 2));
 
   &[rls-theme] {
-    --pvt-font-color: var(--rls-theme-font-color-300);
-    --pvt-background: var(--rls-theme-gradient-300);
-    --pvt-contrasted-font-color: var(--rls-theme-color-500);
+    --pvt-font-color: var(--rls-theme-on-main);
+    --pvt-background: var(--rls-theme-gradient-400);
+    --pvt-contrasted-font-color: var(--rls-theme-main);
     --pvt-contrasted-background: color-mix(
       in srgb,
-      var(--rls-theme-color-500) 8%,
+      var(--rls-theme-main) 8%,
       transparent
     );
   }

@@ -1,9 +1,9 @@
 // Rolster Technology ButtonToggle Component
-// v1.2.1
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 19/Nov/2026
+// Updated: 23/Dic/2026
 
 .rls-button-toggle {
   --pvt-list-top: calc(var(--rls-sizing-x22) + 0.5rem);
@@ -77,7 +77,7 @@
       overflow-x: hidden;
       z-index: var(--rls-elevation-raised);
       background: var(--rls-app-color-050);
-      border: var(--rls-theme-border-1-500);
+      border: var(--rls-border-1) solid var(--rls-theme-outline);
       transform: var(--rlc-button-toggle-ul-transform);
       transform-origin: 0% 0%;
       box-shadow: var(--rls-theme-shadow-500);

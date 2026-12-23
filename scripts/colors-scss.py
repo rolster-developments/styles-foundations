@@ -1,16 +1,28 @@
 # Rolster Technology Colors SCSS
-# v1.2.0
+# v1.3.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
-# Updated: 23/Nov/2026
+# Updated: 23/Dic/2026
 
 import math
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / 'scss' / 'foundations' / 'colors.scss'
+ROLES = ROOT / 'scss' / 'foundations' / 'themes.scss'
+
+CONTRAST = 4.5
+CONTRAST_GRAPHIC = 3
+
+PAIRS = [
+    ('on-main', 'main'),
+    ('on-main', 'main-hover'),
+    ('on-container', 'container'),
+    ('on-container', 'container-hover'),
+]
 
 STEPS = [950, 900, 800, 700, 600, 500, 400, 300, 200, 100, 50]
 
@@ -187,6 +199,56 @@ def render(header: list[str]) -> str:
     return '\n'.join(lines) + '\n'
 
 
+def luminance(color: str) -> float:
+    r, g, b = (linear(int(color[i:i + 2], 16) / 255) for i in (1, 3, 5))
+
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(first: str, second: str) -> float:
+    low, high = sorted((luminance(first), luminance(second)))
+
+    return (high + 0.05) / (low + 0.05)
+
+
+def theme_roles(mode: str) -> dict[str, int]:
+    block = re.search(
+        rf'@mixin rolster-theme-{mode}\(\$theme\) \{{\n(.*?)\n\}}',
+        ROLES.read_text(),
+        re.DOTALL,
+    ).group(1)
+
+    roles = theme_roles('dark') if mode == 'dim' else {}
+
+    for role, step in re.findall(
+        r'--rls-theme-([a-z-]+):\s*var\(--rls-#\{\$theme\}-color-(\d+)\)', block
+    ):
+        roles[role] = int(step)
+
+    return roles
+
+
+def contrast_failures() -> list[str]:
+    failures = []
+
+    for mode in ('light', 'dim', 'dark'):
+        roles = theme_roles(mode)
+        pairs = [(front, back, None, CONTRAST) for front, back in PAIRS]
+        pairs.append(('main', 'app-color-050', APP[mode][-1], CONTRAST))
+        pairs.append(('accent', 'app-color-050', APP[mode][-1], CONTRAST_GRAPHIC))
+
+        for name, source in THEMES:
+            colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(source)[1]))
+
+            for front, back, surface, minimum in pairs:
+                value = contrast(colors[roles[front]], surface or colors[roles[back]])
+
+                if value < minimum:
+                    failures.append(f'{mode:<6}{name:<12}{front} on {back}: {value:.2f}, minimum {minimum}')
+
+    return failures
+
+
 def main() -> None:
     header = TARGET.read_text().splitlines()[:6]
     content = render(header)
@@ -201,7 +263,15 @@ def main() -> None:
             print(f'{TARGET.relative_to(ROOT)} is out of date')
             sys.exit(1)
 
+        failures = contrast_failures()
+
+        if failures:
+            print('Role pairs below their minimum contrast:')
+            print('\n'.join(failures))
+            sys.exit(1)
+
         print(f'{TARGET.relative_to(ROOT)} is up to date')
+        print('Every role pair reaches its minimum contrast')
         return
 
     TARGET.write_text(content)

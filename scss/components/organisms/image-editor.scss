@@ -1,9 +1,9 @@
 // Rolster Technology ImageEditor Component
-// v1.0.3
+// v1.1.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 19/Nov/2026
+// Updated: 23/Dic/2026
 
 .rls-image-editor {
   --pvt-overlay-background: var(--rls-theme-backdrop-900);
@@ -107,15 +107,15 @@
     justify-content: center;
     padding: 0rem;
     margin: 0rem;
-    background: var(--rls-theme-color-100);
-    color: var(--rls-theme-color-600);
+    background: var(--rls-theme-container);
+    color: var(--rls-theme-on-container);
     border-radius: 50%;
     border: none;
     outline: none;
 
     &:hover {
-      background: var(--rls-theme-color-600);
-      color: var(--rls-theme-color-050);
+      background: var(--rls-theme-main);
+      color: var(--rls-theme-on-main);
     }
 
     &:disabled {

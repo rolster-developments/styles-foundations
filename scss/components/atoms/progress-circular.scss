@@ -1,9 +1,9 @@
 // Rolster Technology ProgressCircular Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 14/Dec/2026
+// Updated: 23/Dic/2026
 
 .rls-progress-circular {
   --pvt-dimension: var(
@@ -16,7 +16,7 @@
   height: var(--pvt-dimension);
   padding: var(--rls-sizing-x2);
   box-sizing: border-box;
-  stroke: var(--rls-theme-background-300);
+  stroke: var(--rls-theme-accent);
 
   &__svg {
     height: 100%;

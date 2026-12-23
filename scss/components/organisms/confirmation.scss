@@ -1,9 +1,9 @@
 // Rolster Technology Confirmation Component
-// v1.5.3
+// v1.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 11/Dic/2026
+// Updated: 23/Dic/2026
 
 .rls-confirmation {
   --pvt-duration-enter: var(
@@ -108,7 +108,7 @@
 
   &__subtitle {
     text-align: center;
-    color: var(--rls-theme-color-400);
+    color: var(--rls-theme-main);
     font-weight: var(--rls-font-weight-bold);
     font-size: var(--pvt-subtitle-font-size);
     line-height: var(--pvt-subtitle-line-height);

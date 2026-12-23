@@ -1,17 +1,17 @@
 // Rolster Technology Poster Component
-// v2.3.0
+// v2.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 20/Mar/2018
-// Updated: 31/Jul/2026
+// Updated: 23/Dic/2026
 
 .rls-poster {
   color: var(--rls-app-color-050);
   background: var(--rls-app-color-600);
 
   &[rls-theme] {
-    color: var(--rls-theme-font-color-300);
-    background: var(--rls-theme-background-300);
+    color: var(--rls-theme-on-main);
+    background: var(--rls-theme-main);
   }
 
   &--contrasted {
@@ -19,8 +19,8 @@
     background: var(--rls-app-color-200);
 
     &[rls-theme] {
-      color: var(--rls-theme-font-color-100);
-      background: var(--rls-theme-background-100);
+      color: var(--rls-theme-on-container);
+      background: var(--rls-theme-container);
     }
   }
 }

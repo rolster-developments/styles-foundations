@@ -1,20 +1,32 @@
 // Rolster Technology Snackbar Component (filled overrided)
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 31/Jul/2026
+// Updated: 23/Dic/2026
 
 .rls-snackbar {
-  background: var(--rls-theme-background-100);
+  background: var(--rls-theme-container);
 
   &__avatar {
-    --rlc-icon-color: var(--rls-theme-font-color-100);
+    --rlc-icon-color: var(--rls-theme-on-container);
 
-    background: var(--rls-theme-background-200);
+    background: var(--rls-theme-container-hover);
+  }
+
+  &__header {
+    & > button {
+      color: var(--rls-theme-on-container);
+    }
   }
 
   &__title {
-    color: var(--rls-theme-font-color-100);
+    color: var(--rls-theme-on-container);
+  }
+
+  &__content {
+    p {
+      color: var(--rls-theme-on-container);
+    }
   }
 }

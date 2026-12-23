@@ -1,13 +1,17 @@
 // Rolster Technology ButtonOption Component
-// v1.2.2
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 22/Nov/2026
+// Updated: 23/Dic/2026
 
 .rls-button-option {
   --pvt-span-color: var(--rls-app-color-800);
-  --pvt-background-hover: var(--rls-theme-background-100);
+  --pvt-background-hover: color-mix(
+    in srgb,
+    var(--rls-theme-main) 8%,
+    transparent
+  );
   --pvt-padding: var(--rls-sizing-x4) var(--rls-sizing-x3);
   --pvt-row-gap: var(--rls-sizing-x3);
   --pvt-radius: var(--rls-sizing-x4);
@@ -38,12 +42,12 @@
   }
 
   &--checked {
-    --pvt-background-hover: var(--rls-theme-color-800);
-    --pvt-span-color: var(--rls-theme-color-050);
-    --rlc-icon-color: var(--rls-theme-color-050);
+    --pvt-background-hover: var(--rls-theme-main-hover);
+    --pvt-span-color: var(--rls-theme-on-main);
+    --rlc-icon-color: var(--rls-theme-on-main);
 
-    background: var(--rls-theme-color-500);
-    border: var(--rls-theme-border-1-500);
+    background: var(--rls-theme-main);
+    border: var(--rls-border-1) solid var(--rls-theme-main);
   }
 
   & > span {

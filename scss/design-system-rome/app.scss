@@ -1,9 +1,9 @@
 // Rolster Technology App Component
-// v1.6.0
+// v1.7.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 11/Dec/2026
+// Updated: 23/Dic/2026
 
 & {
   --rls-app-background-content: color-mix(
@@ -79,10 +79,10 @@
     &[rls-theme] {
       --pvt-background-option-hover: color-mix(
         in srgb,
-        var(--rls-theme-color-500) 8%,
+        var(--rls-theme-main) 8%,
         transparent
       );
-      --pvt-option-font-color-hover: var(--rls-theme-color-500);
+      --pvt-option-font-color-hover: var(--rls-theme-main);
     }
 
     &__content {

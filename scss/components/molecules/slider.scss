@@ -1,14 +1,14 @@
 // Rolster Technology Slider Component
-// v2.1.3
+// v2.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 19/Nov/2026
+// Updated: 23/Dic/2026
 
 .rls-slider {
   --pvt-track-height: var(--rls-sizing-x3);
-  --pvt-thumb-background: var(--rls-theme-color-600);
-  --pvt-thumb-color: var(--rls-theme-color-050);
+  --pvt-thumb-background: var(--rls-theme-main);
+  --pvt-thumb-color: var(--rls-theme-on-main);
   --pvt-thumb-cursor: grab;
   --pvt-motion-duration: 200ms;
   --pvt-thumb-dimension: var(--rls-sizing-x10);
@@ -84,7 +84,7 @@
       overflow: hidden;
       z-index: var(--rls-elevation-floating);
       transition: width var(--pvt-motion-duration) 0ms var(--rls-standard-curve);
-      background: var(--rls-theme-color-600);
+      background: var(--rls-theme-accent);
     }
   }
 
@@ -108,7 +108,7 @@
 
     &:focus-visible {
       outline: none;
-      box-shadow: 0rem 0rem 0rem var(--rls-sizing-x2) var(--rls-theme-color-200);
+      box-shadow: 0rem 0rem 0rem var(--rls-sizing-x2) var(--rls-theme-outline);
     }
   }
 

@@ -152,6 +152,27 @@ dark mapping with its base surface one step up (`color-900` instead of
 an application is a single attribute with three values: `light` (or no
 attribute), `dim` and `dark`.
 
+The active theme also exposes its colors as **roles**, named after what they
+paint instead of their level. Each `on-*` role is the text of the surface it
+names, and the same role changes step with `app-theme`:
+
+| Role                          | Light | Dim   | Dark  | Use                               |
+| ----------------------------- | ----- | ----- | ----- | --------------------------------- |
+| `--rls-theme-main`            | `700` | `300` | `300` | solid surface, themed text, icons |
+| `--rls-theme-main-hover`      | `800` | `200` | `200` | hover of the solid surface        |
+| `--rls-theme-on-main`         | `050` | `950` | `950` | text on `main`                    |
+| `--rls-theme-container`       | `100` | `700` | `800` | soft surface                      |
+| `--rls-theme-container-hover` | `200` | `800` | `700` | hover of the soft surface         |
+| `--rls-theme-on-container`    | `800` | `100` | `100` | text on `container`               |
+| `--rls-theme-accent`          | `600` | `400` | `400` | fills without text: charts, bars  |
+| `--rls-theme-outline`         | `600` | `400` | `400` | active border                     |
+| `--rls-theme-outline-variant` | `200` | `800` | `900` | decorative border                 |
+
+`npm run colors:check` verifies that `on-main` and `on-container` reach a
+contrast of 4.5 on their surfaces, hover included, `main` 4.5 on
+`--rls-app-color-050` and `accent` 3 on that same surface, for the eighteen
+palettes in the three modes.
+
 The application chrome is separate from the theme: `--rls-app-color-050` …
 `--rls-app-color-950` follow `app-theme` on their own and each one falls back
 to a `--rls-project-color-*` override, which is the supported way of rebranding
@@ -332,7 +353,7 @@ one instance (for example `--rlc-icon-dimension` or
 | Family       | Declared in                     | Tokens                                                                                                                                                                                                                                                                                   |
 | ------------ | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Colors       | `foundations/colors.scss`       | `--rls-app-color-050…950` (overridable with `--rls-project-color-*`), `--rls-<theme>-color-050…950`, `-gradient-{100,300,400,500,700,800,900}`, `-backdrop-{400,900}`, `-skeleton-{100,200,300}`, `-skeleton-dark-{100,200,300}`, `-shadow-color-500`, `-shadow-500`                     |
-| Themes       | `foundations/themes.scss`       | the active `--rls-theme-color-050…900`, `-background-*`, `-font-color-*`, `-border-{100,300}`, `-border-1-500`, `-border-4-400`, `-gradient-{100,300,400}`, `-backdrop-{400,900}`, `-skeleton-{100,200,300}`, `-shadow-500`   |
+| Themes       | `foundations/themes.scss`       | the active `--rls-theme-color-050…900`, `-background-*`, `-font-color-*`, `-border-{100,300}`, `-border-1-500`, `-border-4-400`, `-gradient-{100,300,400}`, `-backdrop-{400,900}`, `-skeleton-{100,200,300}`, `-shadow-500`, and the roles `-main`, `-main-hover`, `-on-main`, `-container`, `-container-hover`, `-on-container`, `-accent`, `-outline`, `-outline-variant`   |
 | Borders      | `foundations/borders.scss`      | `--rls-app-border-1-transparent`, plus the `--rls-app-border-{1,2}-<token>` built by `rolster-app-border` (width 1 on `200`…`400`, width 2 on `100`, `200` and `500`)                                                                                                                    |
 | Sizings      | `foundations/sizings.scss`      | `--rls-sizing-x1`…`x8`, then `x10`, `x12`, `x14`, `x16`, `x18`, `x20`, `x22`, `x24`, `x26`, `x28`, `x32`, `x36`, `x40`, and the `--rls-border-1/2/4` widths                                                                                                                              |
 | Elevations   | `foundations/elevations.scss`   | the elevation ladder `--rls-elevation-backdrop` (1), `-raised` (2), `-floating` (4), `-navigation` (8), `-sticky` (16), `-dialog` (24), `-menu` (32) and `-notification` (48), plus `--rls-app-shadow-1` and `-2`, and `--rls-app-shadow-center-{2,4,6,8}` over `--rls-app-shadow-color` |

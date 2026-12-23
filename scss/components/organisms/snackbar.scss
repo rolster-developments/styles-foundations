@@ -1,9 +1,9 @@
 // Rolster Technology Snackbar Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 18/Dic/2026
+// Updated: 23/Dic/2026
 
 .rls-snackbar {
   --pvt-duration-enter: var(
@@ -32,7 +32,7 @@
   box-sizing: border-box;
   border-radius: var(--rls-sizing-x6);
   background: var(--rls-app-color-050);
-  border-left: var(--rls-theme-border-4-400);
+  border-left: var(--rls-border-4) solid var(--rls-theme-outline);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -57,14 +57,14 @@
   }
 
   &__avatar {
-    --rlc-icon-color: var(--rls-theme-font-color-300);
+    --rlc-icon-color: var(--rls-theme-on-main);
 
     display: flex;
     flex: 0 0 auto;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    background: var(--rls-theme-background-300);
+    background: var(--rls-theme-main);
     width: var(--rls-sizing-x18);
     height: var(--rls-sizing-x18);
     border-radius: var(--rls-sizing-x4);
@@ -89,7 +89,7 @@
       background: transparent;
       padding: 0rem;
       cursor: pointer;
-      color: var(--rls-theme-color-700);
+      color: var(--rls-theme-main);
     }
   }
 
@@ -98,7 +98,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: var(--rls-theme-color-500);
+    color: var(--rls-theme-main);
     font-size: var(--rls-body-font-size);
     font-weight: var(--rls-font-weight-bold);
     letter-spacing: var(--rls-body-letter-spacing);
