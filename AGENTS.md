@@ -19,30 +19,30 @@ message in English:
 - The body, when there is one, is a short prose paragraph that explains why
   the change was needed and what it fixes. Trailers go last.
 
-| Emoji | Use it for |
-| --- | --- |
-| `:sparkles:` | A new feature or API |
-| `:bug:` | A bug fix |
-| `:ambulance:` | A critical hotfix |
-| `:boom:` | A breaking change |
-| `:recycle:` | A refactor that keeps the behaviour |
-| `:zap:` | A performance improvement |
-| `:lipstick:` | Styles, tokens and visual changes |
-| `:wheelchair:` | Accessibility |
-| `:label:` | Types only |
-| `:art:` | Formatting and code structure |
-| `:fire:` | Removing code, files or dependencies |
-| `:truck:` | Moving or renaming files |
-| `:white_check_mark:` | Tests |
-| `:memo:` | Documentation: readme, AGENTS.md, package metadata |
-| `:wrench:` | Configuration: tsconfig, eslint, rollup, scripts |
-| `:package:` | Packaging: externals, the files list, the tarball |
-| `:arrow_up:` | Dependency upgrades and lockfile refreshes |
-| `:pushpin:` | Pinning a dependency to a version |
-| `:lock:` | Security: advisories, install scripts |
-| `:bookmark:` | A version bump with nothing else in it |
-| `:construction:` | Work in progress |
-| `:tada:` | The first commit of a project |
+| Emoji                | Use it for                                         |
+| -------------------- | -------------------------------------------------- |
+| `:sparkles:`         | A new feature or API                               |
+| `:bug:`              | A bug fix                                          |
+| `:ambulance:`        | A critical hotfix                                  |
+| `:boom:`             | A breaking change                                  |
+| `:recycle:`          | A refactor that keeps the behaviour                |
+| `:zap:`              | A performance improvement                          |
+| `:lipstick:`         | Styles, tokens and visual changes                  |
+| `:wheelchair:`       | Accessibility                                      |
+| `:label:`            | Types only                                         |
+| `:art:`              | Formatting and code structure                      |
+| `:fire:`             | Removing code, files or dependencies               |
+| `:truck:`            | Moving or renaming files                           |
+| `:white_check_mark:` | Tests                                              |
+| `:memo:`             | Documentation: readme, AGENTS.md, package metadata |
+| `:wrench:`           | Configuration: tsconfig, eslint, rollup, scripts   |
+| `:package:`          | Packaging: externals, the files list, the tarball  |
+| `:arrow_up:`         | Dependency upgrades and lockfile refreshes         |
+| `:pushpin:`          | Pinning a dependency to a version                  |
+| `:lock:`             | Security: advisories, install scripts              |
+| `:bookmark:`         | A version bump with nothing else in it             |
+| `:construction:`     | Work in progress                                   |
+| `:tada:`             | The first commit of a project                      |
 
 ## Branch
 
@@ -105,7 +105,11 @@ existing file, so bump the version and date there before running it.
 
 - `APP` holds the eleven greys of the `--rls-app-color-*` scale for `light`,
   `dim` and `dark`, from `950` to `050`, written as literals.
-- `THEMES` lists the eighteen palettes in file order. A palette whose value is
+- `THEMES` lists the eighteen palettes in file order. `secondary` and
+  `tertiary` carry `'scheme'` instead of a hex: `scheme()` derives their base
+  from the `600` step of `primary` (`SECONDARY_CHROMA`, `TERTIARY_CHROMA`,
+  `TERTIARY_ROTATION`), the same rule as `generateThemeScheme` in
+  react-components, so the two must change together. A palette whose value is
   a single hex is chromatic: the script derives its eleven steps in OKLCH from
   that base, which stays in the ramp as the step whose lightness is nearest
   (`LADDER`), scaling the chroma curve (`CHROMA`) so that step keeps the base
@@ -121,6 +125,10 @@ theme roles falls below its minimum contrast (4.5 for text, 3 for `accent`);
 run it before committing a change to either file. The steps of each role are
 read from the `rolster-theme-light`, `-dark` and `-dim` mixins of
 `themes.scss`, and the text pairs are the `PAIRS` list of the script.
+`$rolster-theme-defaults` in `themes.scss` assigns `secondary` or `tertiary`
+as the default theme of a component class; a component listed there must read
+`--rls-theme-*` in its base rule, not only under `[rls-theme]`, or the default
+has no visible effect.
 
 `LADDER` and `CHROMA` are the per-step means measured on the thirteen chromatic
 palettes that existed before the OKLCH regeneration of 20/Nov/2026; they are

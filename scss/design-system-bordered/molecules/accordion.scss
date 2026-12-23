@@ -1,5 +1,5 @@
 // Rolster Technology Accordion Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 29/Abr/2026
@@ -7,12 +7,12 @@
 
 .rls-accordion {
   --pvt-background: var(--rls-app-color-050);
-  --pvt-border: var(--rls-app-border-1-200);
-  --pvt-header-background: var(--rls-app-color-100);
-  --pvt-header-hover-background: var(--rls-app-color-200);
+  --pvt-border: var(--rls-border-1) solid var(--rls-theme-outline-variant);
+  --pvt-header-background: var(--rls-theme-container);
+  --pvt-header-hover-background: var(--rls-theme-container-hover);
   --pvt-header-radius: var(--rls-sizing-x4);
-  --pvt-indicator-color: var(--rls-app-color-600);
-  --pvt-divider: var(--rls-app-border-1-200);
+  --pvt-indicator-color: var(--rls-theme-on-container);
+  --pvt-divider: var(--rls-border-1) solid var(--rls-theme-outline-variant);
 
   border: var(--pvt-border);
   border-radius: var(--rls-sizing-x4);
@@ -25,17 +25,12 @@
   }
 
   &--open {
-    --pvt-indicator-background: var(--rls-app-color-200);
+    --pvt-indicator-background: var(--rls-theme-container-hover);
     --pvt-header-radius: var(--rls-sizing-x4) var(--rls-sizing-x4) 0rem 0rem;
   }
 
   &--disabled {
     --pvt-header-background: var(--rls-app-color-100);
     --pvt-header-hover-background: var(--rls-app-color-100);
-  }
-
-  &[rls-theme] {
-    --pvt-border: var(--rls-border-1) solid var(--rls-theme-outline-variant);
-    --pvt-divider: var(--rls-border-1) solid var(--rls-theme-outline-variant);
   }
 }

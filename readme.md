@@ -152,6 +152,23 @@ dark mapping with its base surface one step up (`color-900` instead of
 an application is a single attribute with three values: `light` (or no
 attribute), `dim` and `dark`.
 
+`secondary` and `tertiary` are not picked by hand: the script derives them
+from `primary` the way `setThemeScheme` does in `@rolster/react-components`,
+`secondary` with the hue of `primary` at 40% of its chroma and `tertiary`
+with that hue rotated 60 degrees at 70%, both from the `600` step of the
+`primary` ramp. Changing the base of `primary` moves the three together.
+
+Components carry a **default theme**, as Material does: the ones that act or
+select stay on `primary`; `chip`, `accordion`, `alert`, `avatar`,
+`message-icon`, `image-chooser` and `image-editor` read `secondary`; `badge`,
+`poster`, `led`, `donut`, `notification` and `snackbar` read `tertiary`. The
+default is written by `$rolster-theme-defaults` in `themes.scss` as
+`:where(.rls-chip:not([rls-theme] *))`, with zero specificity and only
+outside any themed subtree, so an `rls-theme` on the component or on an
+ancestor still wins. `chip`, `badge`, `poster`, `led`, `accordion` and
+`alert` paint with their theme without an attribute; `rls-theme="neutral"`
+gives them back a grey look.
+
 The active theme also exposes its colors as **roles**, named after what they
 paint instead of their level. Each `on-*` role is the text of the surface it
 names, and the same role changes step with `app-theme`:
@@ -350,15 +367,15 @@ package, and `--rlc-*` are the per-component overrides a consumer sets to tweak
 one instance (for example `--rlc-icon-dimension` or
 `--rlc-app-header-height`).
 
-| Family       | Declared in                     | Tokens                                                                                                                                                                                                                                                                                   |
-| ------------ | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Colors       | `foundations/colors.scss`       | `--rls-app-color-050…950` (overridable with `--rls-project-color-*`), `--rls-<theme>-color-050…950`, `-gradient-{100,300,400,500,700,800,900}`, `-backdrop-{400,900}`, `-skeleton-{100,200,300}`, `-skeleton-dark-{100,200,300}`, `-shadow-color-500`, `-shadow-500`                     |
-| Themes       | `foundations/themes.scss`       | the active `--rls-theme-color-050…900`, `-background-*`, `-font-color-*`, `-border-{100,300}`, `-border-1-500`, `-border-4-400`, `-gradient-{100,300,400}`, `-backdrop-{400,900}`, `-skeleton-{100,200,300}`, `-shadow-500`, and the roles `-main`, `-main-hover`, `-on-main`, `-container`, `-container-hover`, `-on-container`, `-accent`, `-outline`, `-outline-variant`   |
-| Borders      | `foundations/borders.scss`      | `--rls-app-border-1-transparent`, plus the `--rls-app-border-{1,2}-<token>` built by `rolster-app-border` (width 1 on `200`…`400`, width 2 on `100`, `200` and `500`)                                                                                                                    |
-| Sizings      | `foundations/sizings.scss`      | `--rls-sizing-x1`…`x8`, then `x10`, `x12`, `x14`, `x16`, `x18`, `x20`, `x22`, `x24`, `x26`, `x28`, `x32`, `x36`, `x40`, and the `--rls-border-1/2/4` widths                                                                                                                              |
-| Elevations   | `foundations/elevations.scss`   | the elevation ladder `--rls-elevation-backdrop` (1), `-raised` (2), `-floating` (4), `-navigation` (8), `-sticky` (16), `-dialog` (24), `-menu` (32) and `-notification` (48), plus `--rls-app-shadow-1` and `-2`, and `--rls-app-shadow-center-{2,4,6,8}` over `--rls-app-shadow-color` |
-| Typographics | `foundations/typographics.scss` | `--rls-font-weight-light…black` (300 to 900), `--rls-app-font-size` and its responsive ladder, plus `--rls-<scale>-font-size`, `-letter-spacing`, `-line-height` and `-font-weight` for the eighteen scales                                                                              |
-| Animations   | `foundations/animations.scss`   | `--rls-standard-curve`, `--rls-deceleration-curve`, `--rls-acceleration-curve`, `--rls-sharp-curve`, `--rls-emphasized-deceleration-curve`, `--rls-emphasized-acceleration-curve` and `--rls-duration-{enter,exit}-{short,medium,long}` (zeroed under `prefers-reduced-motion`)          |
+| Family       | Declared in                     | Tokens                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------ | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Colors       | `foundations/colors.scss`       | `--rls-app-color-050…950` (overridable with `--rls-project-color-*`), `--rls-<theme>-color-050…950`, `-gradient-{100,300,400,500,700,800,900}`, `-backdrop-{400,900}`, `-skeleton-{100,200,300}`, `-skeleton-dark-{100,200,300}`, `-shadow-color-500`, `-shadow-500`                                                                                                        |
+| Themes       | `foundations/themes.scss`       | the active `--rls-theme-color-050…900`, `-background-*`, `-font-color-*`, `-border-{100,300}`, `-border-1-500`, `-border-4-400`, `-gradient-{100,300,400}`, `-backdrop-{400,900}`, `-skeleton-{100,200,300}`, `-shadow-500`, and the roles `-main`, `-main-hover`, `-on-main`, `-container`, `-container-hover`, `-on-container`, `-accent`, `-outline`, `-outline-variant` |
+| Borders      | `foundations/borders.scss`      | `--rls-app-border-1-transparent`, plus the `--rls-app-border-{1,2}-<token>` built by `rolster-app-border` (width 1 on `200`…`400`, width 2 on `100`, `200` and `500`)                                                                                                                                                                                                       |
+| Sizings      | `foundations/sizings.scss`      | `--rls-sizing-x1`…`x8`, then `x10`, `x12`, `x14`, `x16`, `x18`, `x20`, `x22`, `x24`, `x26`, `x28`, `x32`, `x36`, `x40`, and the `--rls-border-1/2/4` widths                                                                                                                                                                                                                 |
+| Elevations   | `foundations/elevations.scss`   | the elevation ladder `--rls-elevation-backdrop` (1), `-raised` (2), `-floating` (4), `-navigation` (8), `-sticky` (16), `-dialog` (24), `-menu` (32) and `-notification` (48), plus `--rls-app-shadow-1` and `-2`, and `--rls-app-shadow-center-{2,4,6,8}` over `--rls-app-shadow-color`                                                                                    |
+| Typographics | `foundations/typographics.scss` | `--rls-font-weight-light…black` (300 to 900), `--rls-app-font-size` and its responsive ladder, plus `--rls-<scale>-font-size`, `-letter-spacing`, `-line-height` and `-font-weight` for the eighteen scales                                                                                                                                                                 |
+| Animations   | `foundations/animations.scss`   | `--rls-standard-curve`, `--rls-deceleration-curve`, `--rls-acceleration-curve`, `--rls-sharp-curve`, `--rls-emphasized-deceleration-curve`, `--rls-emphasized-acceleration-curve` and `--rls-duration-{enter,exit}-{short,medium,long}` (zeroed under `prefers-reduced-motion`)                                                                                             |
 
 The root entry adds the variables that bound the application shell, which the
 `.rls-app-*` layout reads to size itself:

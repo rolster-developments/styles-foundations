@@ -1,5 +1,5 @@
 # Rolster Technology Colors SCSS
-# v1.3.0
+# v1.4.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
@@ -51,11 +51,17 @@ APP = {
     ],
 }
 
+PRIMARY = '#1780e0'
+SCHEME_STEP = 600
+SECONDARY_CHROMA = 0.4
+TERTIARY_CHROMA = 0.7
+TERTIARY_ROTATION = 60
+
 THEMES = [
     ('standard', APP['light']),
-    ('primary', '#1780e0'),
-    ('secondary', '#00cf99'),
-    ('tertiary', '#ff3c0a'),
+    ('primary', PRIMARY),
+    ('secondary', 'scheme'),
+    ('tertiary', 'scheme'),
     ('success', '#07a287'),
     ('info', '#06b6f1'),
     ('warning', '#fca549'),
@@ -160,6 +166,20 @@ def ramp(base: str) -> tuple[int, list[str]]:
     return STEPS[anchor], colors
 
 
+def scheme(name: str) -> str:
+    source = dict(zip(STEPS, ramp(PRIMARY)[1]))[SCHEME_STEP]
+    lightness, chroma, hue = to_oklch(source)
+
+    if name == 'secondary':
+        return to_hex(lightness, chroma * SECONDARY_CHROMA, hue)
+
+    return to_hex(lightness, chroma * TERTIARY_CHROMA, (hue + TERTIARY_ROTATION) % 360)
+
+
+def base_of(name: str, source) -> str:
+    return scheme(name) if source == 'scheme' else source
+
+
 def app_block(mode: str, indent: str) -> list[str]:
     lines = []
 
@@ -186,7 +206,7 @@ def render(header: list[str]) -> str:
     lines += app_block('light', '  ')
 
     for name, source in THEMES:
-        colors = source if isinstance(source, list) else ramp(source)[1]
+        colors = source if isinstance(source, list) else ramp(base_of(name, source))[1]
         lines += theme_block(name, colors)
 
     for mode in ('dim', 'dark'):
@@ -238,7 +258,7 @@ def contrast_failures() -> list[str]:
         pairs.append(('accent', 'app-color-050', APP[mode][-1], CONTRAST_GRAPHIC))
 
         for name, source in THEMES:
-            colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(source)[1]))
+            colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))[1]))
 
             for front, back, surface, minimum in pairs:
                 value = contrast(colors[roles[front]], surface or colors[roles[back]])
@@ -255,8 +275,9 @@ def main() -> None:
 
     for name, source in THEMES:
         if isinstance(source, str):
-            anchor, _ = ramp(source)
-            print(f'{name:<12}{source}  anchor {anchor}')
+            base = base_of(name, source)
+            anchor, _ = ramp(base)
+            print(f'{name:<12}{base}  anchor {anchor}' + ('  from primary' if source == 'scheme' else ''))
 
     if '--check' in sys.argv:
         if TARGET.read_text() != content:

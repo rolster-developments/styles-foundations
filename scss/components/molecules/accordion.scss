@@ -1,15 +1,19 @@
 // Rolster Technology Accordion Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
 // Updated: 23/Dic/2026
 
 .rls-accordion {
-  --pvt-title-font-color: var(--rls-app-color-800);
+  --pvt-background: var(--rls-theme-container);
+  --pvt-header-background: var(--rls-theme-container);
+  --pvt-header-hover-background: var(--rls-theme-container-hover);
+  --pvt-title-font-color: var(--rls-theme-on-container);
+  --pvt-indicator-color: var(--rls-theme-on-container);
   --pvt-indicator-background: transparent;
   --pvt-body-overflow: hidden;
-  --pvt-content-font-color: var(--rls-app-color-700);
+  --pvt-content-font-color: var(--rls-theme-on-container);
   --pvt-header-min-height: var(--rls-sizing-x24);
   --pvt-header-padding: var(--rls-sizing-x4) var(--rls-sizing-x6);
   --pvt-indicator-dimension: var(--rls-sizing-x12);
@@ -102,6 +106,7 @@
 
   &--open {
     --pvt-body-overflow: initial;
+    --pvt-indicator-background: var(--rls-theme-container-hover);
 
     .rls-accordion__body {
       opacity: 1;
@@ -119,19 +124,6 @@
 
     .rls-accordion__header {
       cursor: not-allowed;
-    }
-  }
-
-  &[rls-theme] {
-    --pvt-background: var(--rls-theme-container);
-    --pvt-header-background: var(--rls-theme-container);
-    --pvt-header-hover-background: var(--rls-theme-container-hover);
-    --pvt-title-font-color: var(--rls-theme-on-container);
-    --pvt-indicator-color: var(--rls-theme-on-container);
-    --pvt-content-font-color: var(--rls-theme-on-container);
-
-    &.rls-accordion--open {
-      --pvt-indicator-background: var(--rls-theme-container-hover);
     }
   }
 

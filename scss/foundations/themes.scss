@@ -1,5 +1,5 @@
 // Rolster Technology Themes Foundations
-// v6.2.0
+// v6.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 03/Mar/2022
@@ -239,6 +239,44 @@ body {
     }
 
     body[app-theme='dim'] & {
+      @include rolster-theme-dim($theme);
+    }
+  }
+}
+
+$rolster-theme-defaults: (
+  'secondary': (
+    '.rls-chip',
+    '.rls-accordion',
+    '.rls-alert',
+    '.rls-avatar',
+    '.rls-message-icon',
+    '.rls-image-chooser',
+    '.rls-image-editor'
+  ),
+  'tertiary': (
+    '.rls-badge',
+    '.rls-poster',
+    '.rls-led',
+    '.rls-donut',
+    '.rls-notification',
+    '.rls-snackbar'
+  )
+);
+
+@each $theme, $components in $rolster-theme-defaults {
+  @each $component in $components {
+    :where(#{$component}:not([rls-theme] *)) {
+      @include rolster-theme($theme);
+
+      @include rolster-theme-light($theme);
+    }
+
+    body[app-theme='dark'] :where(#{$component}:not([rls-theme] *)) {
+      @include rolster-theme-dark($theme);
+    }
+
+    body[app-theme='dim'] :where(#{$component}:not([rls-theme] *)) {
       @include rolster-theme-dim($theme);
     }
   }

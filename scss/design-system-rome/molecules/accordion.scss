@@ -1,5 +1,5 @@
 // Rolster Technology Accordion Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
@@ -7,13 +7,19 @@
 
 .rls-accordion {
   --pvt-background: var(--rls-app-color-050);
-  --pvt-border: var(--rls-app-border-1-200);
-  --pvt-divider: var(--rls-app-border-1-200);
+  --pvt-border: var(--rls-border-1) solid
+    color-mix(in srgb, var(--rls-theme-outline) 24%, transparent);
+  --pvt-divider: var(--rls-border-1) solid
+    color-mix(in srgb, var(--rls-theme-outline) 24%, transparent);
   --pvt-header-background: var(--rls-app-color-050);
-  --pvt-header-hover-background: var(--rls-app-color-100);
+  --pvt-header-hover-background: color-mix(
+    in srgb,
+    var(--rls-theme-main) 8%,
+    transparent
+  );
   --pvt-header-radius: var(--rls-sizing-x4);
   --pvt-title-font-color: var(--rls-app-color-600);
-  --pvt-indicator-color: var(--rls-app-color-500);
+  --pvt-indicator-color: var(--rls-theme-main);
   --pvt-content-font-color: var(--rls-app-color-500);
 
   border: var(--pvt-border);
@@ -28,33 +34,16 @@
   }
 
   &--open {
-    --pvt-indicator-background: var(--rls-app-color-100);
+    --pvt-indicator-background: color-mix(
+      in srgb,
+      var(--rls-theme-main) 8%,
+      transparent
+    );
     --pvt-header-radius: var(--rls-sizing-x4) var(--rls-sizing-x4) 0rem 0rem;
   }
 
   &--disabled {
     --pvt-header-background: var(--rls-app-color-100);
     --pvt-header-hover-background: var(--rls-app-color-100);
-  }
-
-  &[rls-theme] {
-    --pvt-border: var(--rls-border-1) solid
-      color-mix(in srgb, var(--rls-theme-outline) 24%, transparent);
-    --pvt-divider: var(--rls-border-1) solid
-      color-mix(in srgb, var(--rls-theme-outline) 24%, transparent);
-    --pvt-header-hover-background: color-mix(
-      in srgb,
-      var(--rls-theme-main) 8%,
-      transparent
-    );
-    --pvt-indicator-color: var(--rls-theme-main);
-
-    &.rls-accordion--open {
-      --pvt-indicator-background: color-mix(
-        in srgb,
-        var(--rls-theme-main) 8%,
-        transparent
-      );
-    }
   }
 }

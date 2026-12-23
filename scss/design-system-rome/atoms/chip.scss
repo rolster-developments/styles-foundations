@@ -1,24 +1,24 @@
 // Rolster Technology Chip Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
 // Updated: 23/Dic/2026
 
 .rls-chip {
-  --pvt-font-color: var(--rlc-chip-font-color, var(--rls-app-color-600));
+  --pvt-font-color: var(--rlc-chip-font-color, var(--rls-theme-main));
   --pvt-background: var(
     --rlc-chip-background,
-    color-mix(in srgb, var(--rls-app-color-200) 45%, var(--rls-app-color-050))
+    color-mix(in srgb, var(--rls-theme-main) 8%, transparent)
   );
 
   --pvt-contrasted-font-color: var(
     --rlc-chip-contrasted-font-color,
-    var(--rls-app-color-050)
+    var(--rls-theme-on-main)
   );
   --pvt-contrasted-background: var(
     --rlc-chip-contrasted-background,
-    var(--rls-app-color-600)
+    var(--rls-theme-gradient-400)
   );
 
   --pvt-selected-font-color: var(
@@ -33,23 +33,6 @@
   font-size: var(--rlc-chip-font-size, var(--rls-caption-font-size));
   font-weight: var(--rlc-chip-font-weight, var(--rls-font-weight-regular));
   border-radius: var(--rlc-chip-radius, var(--rls-sizing-x4));
-
-  &[rls-theme] {
-    --pvt-font-color: var(--rlc-chip-font-color, var(--rls-theme-main));
-    --pvt-background: var(
-      --rlc-chip-background,
-      color-mix(in srgb, var(--rls-theme-main) 8%, transparent)
-    );
-
-    --pvt-contrasted-font-color: var(
-      --rlc-chip-contrasted-font-color,
-      var(--rls-theme-on-main)
-    );
-    --pvt-contrasted-background: var(
-      --rlc-chip-contrasted-background,
-      var(--rls-theme-gradient-400)
-    );
-  }
 
   &[rls-size='small'] {
     border-radius: var(--rlc-chip-radius, var(--rls-sizing-x2));
