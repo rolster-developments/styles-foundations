@@ -1,9 +1,9 @@
 // Rolster Technology App Component
-// v3.2.0
+// v3.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 23/Abr/2026
-// Updated: 02/Dic/2026
+// Updated: 23/Dic/2026
 
 .rls-app {
   &-body {
@@ -70,6 +70,14 @@
 
     &--navbar-condense {
       --pvt-navbar-padding: var(--rls-sizing-x8) var(--rls-sizing-x2);
+    }
+  }
+}
+
+@media screen and (min-width: 1281px) {
+  .rls-app-body--navbar-condense {
+    .rls-app-navbar__body {
+      padding: var(--rlc-app-navbar-body-padding, var(--rls-sizing-x4));
     }
   }
 }

@@ -1,9 +1,9 @@
 // Rolster Technology App Component
-// v3.3.0
+// v3.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 18/Dic/2026
+// Updated: 23/Dic/2026
 
 * {
   scrollbar-width: thin;
@@ -13,8 +13,8 @@
 .rls-app {
   &-body {
     --pvt-navbar-dimension: 0rem;
-    --pvt-navbar-width: var(--rlc-app-navbar-width, 160rem);
-    --pvt-navbar-width-condense: var(--rlc-app-navbar-width-condense, 36rem);
+    --pvt-navbar-width: var(--rlc-app-navbar-width, 128rem);
+    --pvt-navbar-width-condense: var(--rlc-app-navbar-width-condense, 30rem);
     --pvt-navbar-snackbar: var(--pvt-navbar-width);
 
     display: flex;
@@ -143,6 +143,11 @@
       --pvt-tooltip-opacity: 0;
       --pvt-tooltip-transition-delay: 0ms;
 
+      --rlc-icon-dimension: var(
+        --rlc-app-navbar-option-icon-dimension,
+        var(--rls-sizing-x10)
+      );
+
       position: relative;
       display: flex;
       width: 100%;
@@ -169,6 +174,10 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        font-size: var(
+          --rlc-app-navbar-option-font-size,
+          var(--rls-span-font-size)
+        );
       }
     }
   }
@@ -211,6 +220,7 @@
       &__option {
         justify-content: center;
         column-gap: 0rem;
+        padding: var(--rls-sizing-x4);
 
         &:hover {
           --pvt-tooltip-opacity: 1;
