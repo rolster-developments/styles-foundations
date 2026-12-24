@@ -185,6 +185,14 @@ suggestion lists on `container` with level 2; `modal`, `confirmation`,
 `notification` and `snackbar` on `container-high` with level 3. The page, the
 header and the toolbar read `surface`.
 
+The four `fixed` roles follow Material 3's `primary-fixed` family: they are
+declared in `rolster-theme`, not in the light, dark or dim mapping, so a piece
+that must keep the brand color when the app turns dark, such as a brand badge
+or a chip over a photo, reads `fixed` and `on-fixed` and stays the same in the
+three modes. Avatar and poster read them by default in every skin (`fixed-dim`
+and `on-fixed-variant` when contrasted); `colors:check` verifies both text roles
+at 4.5 on `fixed` and `fixed-dim`.
+
 Interaction follows the Material 3 **state layers**: `body` declares
 `--rls-state-hover` (8%), `--rls-state-focus` and `--rls-state-pressed` (10%)
 and `--rls-state-dragged` (16%), and every theme derives
@@ -203,17 +211,21 @@ The active theme also exposes its colors as **roles**, named after what they
 paint instead of their level. Each `on-*` role is the text of the surface it
 names, and the same role changes step with `app-theme`:
 
-| Role                          | Light | Dim   | Dark  | Use                                   |
-| ----------------------------- | ----- | ----- | ----- | ------------------------------------- |
-| `--rls-theme-main`            | `700` | `300` | `300` | solid surface, themed text, icons     |
-| `--rls-theme-main-hover`      | layer | layer | layer | `on-main` at 8% over `main`           |
-| `--rls-theme-on-main`         | `050` | `950` | `950` | text on `main`                        |
-| `--rls-theme-container`       | `100` | `800` | `800` | soft surface                          |
-| `--rls-theme-container-hover` | layer | layer | layer | `on-container` at 8% over `container` |
-| `--rls-theme-on-container`    | `800` | `100` | `100` | text on `container`                   |
-| `--rls-theme-accent`          | `600` | `400` | `400` | fills without text: charts, bars      |
-| `--rls-theme-outline`         | `600` | `400` | `400` | active border                         |
-| `--rls-theme-outline-variant` | `200` | `800` | `900` | decorative border                     |
+| Role                           | Light | Dim   | Dark  | Use                                        |
+| ------------------------------ | ----- | ----- | ----- | ------------------------------------------ |
+| `--rls-theme-main`             | `700` | `300` | `300` | solid surface, themed text, icons          |
+| `--rls-theme-main-hover`       | layer | layer | layer | `on-main` at 8% over `main`                |
+| `--rls-theme-on-main`          | `050` | `950` | `950` | text on `main`                             |
+| `--rls-theme-container`        | `100` | `800` | `800` | soft surface                               |
+| `--rls-theme-container-hover`  | layer | layer | layer | `on-container` at 8% over `container`      |
+| `--rls-theme-on-container`     | `800` | `100` | `100` | text on `container`                        |
+| `--rls-theme-accent`           | `600` | `400` | `400` | fills without text: charts, bars           |
+| `--rls-theme-outline`          | `600` | `400` | `400` | active border                              |
+| `--rls-theme-outline-variant`  | `200` | `800` | `900` | decorative border                          |
+| `--rls-theme-fixed`            | `100` | `100` | `100` | surface that keeps its color in every mode |
+| `--rls-theme-fixed-dim`        | `200` | `200` | `200` | its stronger variant                       |
+| `--rls-theme-on-fixed`         | `950` | `950` | `950` | text on `fixed`                            |
+| `--rls-theme-on-fixed-variant` | `800` | `800` | `800` | secondary text on `fixed`                  |
 
 `npm run colors:check` verifies that `on-main` and `on-container` reach a
 contrast of 4.5 on their surfaces, hover included, `main` 4.5 on
@@ -403,7 +415,7 @@ one instance (for example `--rlc-icon-dimension` or
 | Family       | Declared in                     | Tokens                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | ------------ | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Colors       | `foundations/colors.scss`       | `--rls-app-color-050…950` (overridable with `--rls-project-color-*`), `--rls-surface`, `-surface-dim`, `-surface-bright`, `-surface-container-{lowest,low,,high,highest}`, `-on-surface`, `-on-surface-variant`, `-inverse-surface`, `-inverse-on-surface`, `--rls-<theme>-color-050…950`, `-gradient-{100,300,400,500,700,800,900}`, `-backdrop-{400,900}`, `-skeleton-{100,200,300}`, `-skeleton-dark-{100,200,300}`, `-shadow-color-500`, `-shadow-500`                                                                                      |
-| Themes       | `foundations/themes.scss`       | the active `--rls-theme-color-050…900`, `-background-*`, `-font-color-*`, `-border-{100,300}`, `-border-1-500`, `-border-4-400`, `-gradient-{100,300,400}`, `-backdrop-{400,900}`, `-skeleton-{100,200,300}`, `-shadow-500`, and the roles `-main`, `-main-hover`, `-on-main`, `-container`, `-container-hover`, `-on-container`, `-accent`, `-outline`, `-outline-variant`, `-inverse-main`, `-main-pressed`, `-container-pressed`, `-layer-{hover,focus,pressed}`                                                                             |
+| Themes       | `foundations/themes.scss`       | the active `--rls-theme-color-050…900`, `-background-*`, `-font-color-*`, `-border-{100,300}`, `-border-1-500`, `-border-4-400`, `-gradient-{100,300,400}`, `-backdrop-{400,900}`, `-skeleton-{100,200,300}`, `-shadow-500`, and the roles `-main`, `-main-hover`, `-on-main`, `-container`, `-container-hover`, `-on-container`, `-accent`, `-outline`, `-outline-variant`, `-inverse-main`, `-main-pressed`, `-container-pressed`, `-layer-{hover,focus,pressed}`, `-fixed`, `-fixed-dim`, `-on-fixed`, `-on-fixed-variant`                   |
 | Borders      | `foundations/borders.scss`      | `--rls-app-border-1-transparent`, plus the `--rls-app-border-{1,2}-<token>` built by `rolster-app-border` (width 1 on `200`…`400`, width 2 on `100`, `200` and `500`)                                                                                                                                                                                                                                                                                                                                                                           |
 | Sizings      | `foundations/sizings.scss`      | `--rls-sizing-x1`…`x8`, then `x10`, `x12`, `x14`, `x16`, `x18`, `x20`, `x22`, `x24`, `x26`, `x28`, `x32`, `x36`, `x40`, and the `--rls-border-1/2/4` widths                                                                                                                                                                                                                                                                                                                                                                                     |
 | Elevations   | `foundations/elevations.scss`   | the z-index ladder `--rls-elevation-backdrop` (1), `-raised` (2), `-floating` (4), `-navigation` (8), `-sticky` (16), `-dialog` (24), `-menu` (32) and `-notification` (48); the Material 3 shadow levels `--rls-shadow-level-0…5` (0, 1, 3, 6, 8 and 12 dp) built on `--rls-shadow-rgb`, `--rls-shadow-umbra` and `--rls-shadow-penumbra` (the slate grey of the old shadows at 0.24 and 0.12 in light, 0.4 and 0.2 in dark and dim); and `--rls-app-shadow-1`, `-2` and `--rls-app-shadow-center-{2,4,6,8}`, kept as aliases of levels 1 to 3 |

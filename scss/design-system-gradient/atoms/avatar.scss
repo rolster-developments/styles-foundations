@@ -1,17 +1,21 @@
 // Rolster Technology Avatar Component
-// v1.1.0
+// v1.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 31/Jul/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-avatar {
   border-radius: var(--rlc-avatar-radius, var(--rls-sizing-x4));
-  color: var(--rlc-avatar-color, var(--rls-theme-on-main));
-  background: var(--rlc-avatar-background, var(--rls-theme-gradient-400));
+  color: var(--rlc-avatar-color, var(--rls-theme-on-fixed));
+  background: var(--rlc-avatar-background, var(--rls-theme-fixed));
 
   &--contrasted {
-    color: var(--rlc-avatar-color, var(--rls-theme-on-container));
-    background: var(--rlc-avatar-background, var(--rls-theme-gradient-100));
+    color: var(--rlc-avatar-color, var(--rls-theme-on-fixed-variant));
+    background: var(--rlc-avatar-background, var(--rls-theme-fixed-dim));
+  }
+
+  &--transparent {
+    color: var(--rlc-avatar-color, var(--rls-theme-main));
   }
 }

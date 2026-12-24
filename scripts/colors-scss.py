@@ -1,9 +1,9 @@
 # Rolster Technology Colors SCSS
-# v1.7.0
+# v1.8.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
-# Updated: 23/Dic/2026
+# Updated: 24/Dic/2026
 
 import math
 import re
@@ -24,6 +24,13 @@ PAIRS = [
     ('on-container', 'container', CONTRAST),
     ('on-container', 'container-hover', CONTRAST_GRAPHIC),
     ('on-container', 'container-pressed', CONTRAST_GRAPHIC),
+]
+
+FIXED_PAIRS = [
+    ('on-fixed', 'fixed', CONTRAST),
+    ('on-fixed', 'fixed-dim', CONTRAST),
+    ('on-fixed-variant', 'fixed', CONTRAST),
+    ('on-fixed-variant', 'fixed-dim', CONTRAST),
 ]
 
 STATE_HOVER = 0.08
@@ -354,8 +361,34 @@ def theme_roles(mode: str) -> dict[str, int]:
     return roles
 
 
+def fixed_roles() -> dict[str, int]:
+    block = re.search(
+        r'@mixin rolster-theme\(\$theme\) \{\n(.*?)\n\}',
+        ROLES.read_text(),
+        re.DOTALL,
+    ).group(1)
+
+    return {
+        role: int(step)
+        for role, step in re.findall(
+            r'--rls-theme-([a-z-]+): var\(--rls-#\{\$theme\}-color-(\d+)\)', block
+        )
+        if 'fixed' in role
+    }
+
+
 def contrast_failures() -> list[str]:
     failures = []
+    fixed = fixed_roles()
+
+    for name, source in THEMES:
+        colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))[1]))
+
+        for front, back, minimum in FIXED_PAIRS:
+            value = contrast(colors[fixed[front]], colors[fixed[back]])
+
+            if value < minimum:
+                failures.append(f'{"fixed":<6}{name:<12}{front} on {back}: {value:.2f}, minimum {minimum}')
 
     for mode in ('light', 'dim', 'dark'):
         roles = theme_roles(mode)

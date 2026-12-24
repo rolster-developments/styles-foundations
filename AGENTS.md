@@ -111,6 +111,10 @@ existing file, so bump the version and date there before running it.
   and dim is dark with its four surfaces lifted ten tones (16 · 22 · 30 · 38)
   and `400`/`500` at 50 and 62. Dark is no longer a mirror of light: `500`
   reaches 4.5 as text on `050` in the three modes.
+- `fixed_roles()` reads the `fixed` family from the `rolster-theme` mixin,
+  the one that does not change with `app-theme`, and `FIXED_PAIRS` checks
+  `on-fixed` and `on-fixed-variant` at 4.5 on `fixed` and `fixed-dim` once per
+  palette.
 - `LAYERS` derives `main-hover`, `main-pressed`, `container-hover` and
   `container-pressed` by mixing the `on-*` role over its surface at
   `STATE_HOVER` (0.08) and `STATE_PRESSED` (0.10), the same `color-mix` that

@@ -1,9 +1,9 @@
 // Rolster Technology Themes Foundations
-// v6.5.0
+// v6.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 03/Mar/2022
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 @mixin rolster-app-border($width, $token) {
   --rls-app-border-#{$width}-#{$token}: var(--rls-border-#{$width}) solid
@@ -171,6 +171,14 @@
 
   @include rolster-border-theme($theme, 1, 500);
   @include rolster-border-theme($theme, 4, 400);
+
+  --rls-theme-fixed: var(--rls-#{$theme}-color-100);
+
+  --rls-theme-fixed-dim: var(--rls-#{$theme}-color-200);
+
+  --rls-theme-on-fixed: var(--rls-#{$theme}-color-950);
+
+  --rls-theme-on-fixed-variant: var(--rls-#{$theme}-color-800);
 
   --rls-theme-main-hover: color-mix(
     in srgb,
