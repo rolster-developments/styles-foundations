@@ -1,5 +1,5 @@
 # Rolster Technology Colors SCSS
-# v1.9.0
+# v1.10.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
@@ -89,9 +89,16 @@ APP = {
 
 PRIMARY = '#1780e0'
 SCHEME_STEP = 600
-SECONDARY_CHROMA = 0.4
-TERTIARY_CHROMA = 0.7
-TERTIARY_ROTATION = 60
+SCHEME_VARIANT = 'tonal-spot'
+
+VARIANTS = {
+    'tonal-spot': {'primary': 1.0, 'secondary': (0.4, 0), 'tertiary': (0.7, 60)},
+    'vibrant': {'primary': 1.25, 'secondary': (0.6, 15), 'tertiary': (0.85, 30)},
+    'expressive': {'primary': 1.0, 'secondary': (0.55, 90), 'tertiary': (0.75, 180)},
+    'neutral': {'primary': 0.35, 'secondary': (0.2, 0), 'tertiary': (0.45, 60)},
+    'monochrome': {'primary': 0.0, 'secondary': (0.0, 0), 'tertiary': (0.0, 0)},
+    'fidelity': {'primary': 1.0, 'secondary': (0.5, 0), 'tertiary': (1.0, 180)},
+}
 
 SURFACE_HUE = 270
 SURFACE_CHROMA = 13.3
@@ -295,17 +302,30 @@ def ramp(base: str) -> tuple[int, list[str]]:
     return STEPS[anchor], colors
 
 
+def scale_chroma(color: str, factor: float) -> str:
+    lightness, chroma, hue = to_oklch(color)
+
+    return to_hex(lightness, chroma * factor, hue)
+
+
+def primary() -> str:
+    factor = VARIANTS[SCHEME_VARIANT]['primary']
+
+    return PRIMARY if factor == 1.0 else scale_chroma(PRIMARY, factor)
+
+
 def scheme(name: str) -> str:
-    source = dict(zip(STEPS, ramp(PRIMARY)[1]))[SCHEME_STEP]
+    source = dict(zip(STEPS, ramp(primary())[1]))[SCHEME_STEP]
     lightness, chroma, hue = to_oklch(source)
+    factor, rotation = VARIANTS[SCHEME_VARIANT][name]
 
-    if name == 'secondary':
-        return to_hex(lightness, chroma * SECONDARY_CHROMA, hue)
-
-    return to_hex(lightness, chroma * TERTIARY_CHROMA, (hue + TERTIARY_ROTATION) % 360)
+    return to_hex(lightness, chroma * factor, (hue + rotation) % 360)
 
 
 def base_of(name: str, source) -> str:
+    if name == 'primary':
+        return primary()
+
     return scheme(name) if source == 'scheme' else source
 
 

@@ -134,8 +134,10 @@ existing file, so bump the version and date there before running it.
   are aliases and should not gain new uses.
 - `THEMES` lists the eighteen palettes in file order. `secondary` and
   `tertiary` carry `'scheme'` instead of a hex: `scheme()` derives their base
-  from the `600` step of `primary` (`SECONDARY_CHROMA`, `TERTIARY_CHROMA`,
-  `TERTIARY_ROTATION`), the same rule as `generateThemeScheme` in
+  from the `600` step of `primary` with the chroma factor and hue rotation of
+  `VARIANTS[SCHEME_VARIANT]` (`tonal-spot` by default; `primary()` also scales
+  the seed chroma when the variant asks for it), the same rule as
+  `generateThemeScheme` in
   react-components, so the two must change together. A palette whose value is
   a single hex is chromatic: the script derives its eleven steps in OKLCH from
   that base, which stays in the ramp as the step whose lightness is nearest
