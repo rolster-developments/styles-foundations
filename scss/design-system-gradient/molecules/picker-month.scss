@@ -1,9 +1,9 @@
 // Rolster Technology MonthPicker Component
-// v1.1.0
+// v1.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 31/Jul/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-picker-month {
   &__component {
@@ -18,6 +18,6 @@
   }
 
   &__span {
-    letter-spacing: 0.325rem;
+    letter-spacing: var(--rls-label-letter-spacing);
   }
 }

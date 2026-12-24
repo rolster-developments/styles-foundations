@@ -1,19 +1,20 @@
 // Rolster Technology Typographics Foundations
-// v3.1.1
+// v3.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 20/Mar/2018
-// Updated: 24/Nov/2026
+// Updated: 24/Dic/2026
 
 :root {
   --rls-app-font-size: 2px;
   --rls-app-font-size-wide-1360: 2.5px;
   --rls-app-font-size-wide-1820: 2.925px;
 
-  --rls-letter-spacing-4: -2%;
-  --rls-letter-spacing-3: -1%;
-  --rls-letter-spacing-2: -1%;
-  --rls-letter-spacing-1: 0%;
+  --rls-letter-spacing-4: -0.01em;
+  --rls-letter-spacing-3: -0.005em;
+  --rls-letter-spacing-2: 0em;
+  --rls-letter-spacing-1: 0.01em;
+  --rls-letter-spacing-0: 0.025em;
 
   --rls-heading1-font-size: 32rem;
   --rls-heading1-line-height: 44rem;
@@ -103,12 +104,12 @@
   --rls-input-letter-spacing: var(--rls-letter-spacing-1);
   --rls-paragraph-letter-spacing: var(--rls-letter-spacing-1);
   --rls-button-letter-spacing: var(--rls-letter-spacing-1);
-  --rls-label-letter-spacing: var(--rls-letter-spacing-1);
-  --rls-span-letter-spacing: var(--rls-letter-spacing-1);
-  --rls-smalltext-letter-spacing: var(--rls-letter-spacing-1);
-  --rls-caption-letter-spacing: var(--rls-letter-spacing-1);
-  --rls-overline-letter-spacing: var(--rls-letter-spacing-1);
-  --rls-tiny-letter-spacing: var(--rls-letter-spacing-1);
+  --rls-label-letter-spacing: var(--rls-letter-spacing-0);
+  --rls-span-letter-spacing: var(--rls-letter-spacing-0);
+  --rls-smalltext-letter-spacing: var(--rls-letter-spacing-0);
+  --rls-caption-letter-spacing: var(--rls-letter-spacing-0);
+  --rls-overline-letter-spacing: var(--rls-letter-spacing-0);
+  --rls-tiny-letter-spacing: var(--rls-letter-spacing-0);
 }
 
 body {
@@ -128,17 +129,19 @@ body {
 }
 
 .rls-letter-spacing-condense {
-  --rls-letter-spacing-4: -4%;
-  --rls-letter-spacing-3: -3%;
-  --rls-letter-spacing-2: -2%;
-  --rls-letter-spacing-1: -1%;
+  --rls-letter-spacing-4: -0.02em;
+  --rls-letter-spacing-3: -0.015em;
+  --rls-letter-spacing-2: -0.01em;
+  --rls-letter-spacing-1: 0em;
+  --rls-letter-spacing-0: 0.01em;
 }
 
 .rls-letter-spacing-expanded {
-  --rls-letter-spacing-4: 2%;
-  --rls-letter-spacing-3: 2%;
-  --rls-letter-spacing-2: 1%;
-  --rls-letter-spacing-1: 1%;
+  --rls-letter-spacing-4: 0em;
+  --rls-letter-spacing-3: 0.005em;
+  --rls-letter-spacing-2: 0.01em;
+  --rls-letter-spacing-1: 0.02em;
+  --rls-letter-spacing-0: 0.04em;
 }
 
 @media screen and (min-width: 361px) {
