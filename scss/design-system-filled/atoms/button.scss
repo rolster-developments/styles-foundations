@@ -1,9 +1,9 @@
 // Rolster Technology Button Component
-// v2.6.0
+// v2.7.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 23/Abr/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-button {
   --pvt-ghost-background: var(--rls-theme-container);
@@ -41,6 +41,16 @@
   &:disabled {
     --pvt-button-content-box-shadow: none;
 
-    opacity: 0.5;
+    --pvt-ghost-background: var(--rls-disabled-container);
+    --pvt-ghost-font-color: var(--rls-disabled-content);
+    --pvt-ghost-border: none;
+
+    --pvt-flat-background: var(--rls-disabled-container);
+    --pvt-flat-font-color: var(--rls-disabled-content);
+    --pvt-flat-border: none;
+
+    --pvt-raised-background: var(--rls-disabled-container);
+    --pvt-raised-font-color: var(--rls-disabled-content);
+    --pvt-raised-border: none;
   }
 }

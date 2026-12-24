@@ -1,9 +1,9 @@
 // Rolster Technology Radiobutton Component
-// v1.5.0
+// v1.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-radiobutton {
   --pvt-dimension: var(--rlc-radiobutton-dimension, var(--rls-sizing-x12));
@@ -38,7 +38,6 @@
   }
 
   &--disabled {
-    opacity: 0.25;
     cursor: default;
   }
 

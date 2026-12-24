@@ -1,13 +1,21 @@
 // Rolster Technology Label Switch Component
-// v1.1.0
+// v1.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 21/Nov/2026
+// Updated: 24/Dic/2026
 
 .rls-label-switch {
+  --pvt-text-color: var(
+    --rlc-label-switch-font-color,
+    var(--rls-app-color-600)
+  );
+
+  &--disabled {
+    --pvt-text-color: var(--rls-disabled-content);
+  }
+
   &__text {
-    color: var(--rlc-label-switch-font-color, var(--rls-app-color-600));
     font-weight: var(--rls-font-weight-regular);
   }
 }

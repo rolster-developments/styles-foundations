@@ -152,6 +152,10 @@ theme roles falls below its minimum contrast (4.5 for text, 3 for `accent`);
 run it before committing a change to either file. The steps of each role are
 read from the `rolster-theme-light`, `-dark` and `-dim` mixins of
 `themes.scss`, and the text pairs are the `PAIRS` list of the script.
+`body` in `themes.scss` also declares the state values (`--rls-state-*`), the
+disabled colors (`--rls-disabled-*`, `on-surface` at 38% and 12%) and the
+neutral `--rls-scrim` (black at 32%) that every veil reads instead of the
+themed `backdrop` tokens.
 `$rolster-theme-defaults` in `themes.scss` assigns `secondary` or `tertiary`
 as the default theme of a component class; a component listed there must read
 `--rls-theme-*` in its base rule, not only under `[rls-theme]`, or the default

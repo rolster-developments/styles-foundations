@@ -1,9 +1,9 @@
 // Rolster Technology Switch Component
-// v1.5.0
+// v1.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-switch {
   --pvt-component-background: var(--rls-app-color-400);
@@ -53,8 +53,15 @@
   }
 
   &--disabled {
-    opacity: 0.25;
+    --pvt-component-background: var(--rls-disabled-container);
+    --pvt-element-background: var(--rls-disabled-content);
+
     cursor: default;
+
+    &.rls-switch--checked {
+      --pvt-component-background: var(--rls-disabled-content);
+      --pvt-element-background: var(--rls-surface);
+    }
   }
 
   &__component {

@@ -1,9 +1,9 @@
 // Rolster Technology Checkbox Component
-// v1.1.0
+// v1.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 31/Jul/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-checkbox {
   background: transparent;
@@ -14,5 +14,17 @@
 
     border: var(--rls-border-1) solid var(--rls-theme-main);
     background: var(--rls-theme-gradient-400);
+  }
+
+  &--disabled {
+    border: var(--rls-border-1) solid var(--rls-disabled-outline);
+    background: transparent;
+
+    &.rls-checkbox--checked {
+      --rlc-icon-color: var(--rls-surface);
+
+      border-color: transparent;
+      background: var(--rls-disabled-content);
+    }
   }
 }

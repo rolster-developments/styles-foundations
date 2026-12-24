@@ -1,9 +1,9 @@
 // Rolster Technology Radiobutton Component
-// v1.4.0
+// v1.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 23/Abr/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-radiobutton {
   background: var(--rls-app-color-300);
@@ -12,5 +12,15 @@
     --pvt-component-background: var(--rls-theme-on-main);
 
     background: var(--rls-theme-main);
+  }
+
+  &--disabled {
+    background: var(--rls-disabled-container);
+
+    &.rls-radiobutton--checked {
+      --pvt-component-background: var(--rls-surface);
+
+      background: var(--rls-disabled-content);
+    }
   }
 }

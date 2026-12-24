@@ -1,9 +1,9 @@
 // Rolster Technology FieldList Component
-// v1.11.0
+// v1.13.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-field-list {
   --pvt-control-pointer-events: initial;
@@ -22,7 +22,7 @@
   --pvt-list-body-max-height: 180rem;
   --pvt-list-body-border: var(--rls-app-border-1-200);
   --pvt-list-component-padding: 0rem var(--rls-sizing-x4);
-  --pvt-element-opacity: 1;
+  --pvt-element-color: inherit;
   --pvt-element-pointer-events: initial;
   --pvt-backdrop-opacity: 0;
   --pvt-backdrop-bottom: initial;
@@ -39,7 +39,7 @@
   box-sizing: border-box;
 
   &.rls-field-box--disabled {
-    --pvt-action-font-color: var(--rls-app-color-400);
+    --pvt-action-font-color: var(--rls-disabled-content);
     --pvt-action-background: transparent;
   }
 
@@ -83,8 +83,12 @@
     }
 
     &:disabled {
-      opacity: 0.5;
+      color: var(--rls-disabled-content);
       cursor: not-allowed;
+
+      &::placeholder {
+        color: var(--rls-disabled-content);
+      }
     }
   }
 
@@ -146,7 +150,7 @@
       --pvt-list-body-max-height: 180rem;
       --pvt-list-body-border: var(--rls-app-border-1-200);
       --pvt-list-component-padding: 0rem var(--rls-sizing-x4);
-      --pvt-element-opacity: 1;
+      --pvt-element-color: inherit;
       --pvt-element-pointer-events: initial;
       --pvt-backdrop-opacity: 0;
       --pvt-backdrop-bottom: initial;
@@ -177,7 +181,7 @@
     }
 
     &--disabled {
-      --pvt-element-opacity: 0.5;
+      --pvt-element-color: var(--rls-disabled-content);
       --pvt-element-pointer-events: none;
     }
 
@@ -245,7 +249,7 @@
     padding: var(--rlc-field-list-element-padding, var(--rls-sizing-x2));
     box-sizing: border-box;
     cursor: default;
-    opacity: var(--pvt-element-opacity);
+    color: var(--pvt-element-color);
     pointer-events: var(--pvt-element-pointer-events);
 
     &:not(:hover):focus {
@@ -320,7 +324,7 @@
       }
 
       &:disabled {
-        opacity: 0.5;
+        color: var(--rls-disabled-content);
         cursor: not-allowed;
       }
     }
@@ -390,7 +394,7 @@
     bottom: var(--pvt-backdrop-bottom);
     opacity: var(--pvt-backdrop-opacity);
     z-index: var(--rls-elevation-raised);
-    background: var(--rls-theme-backdrop-400);
+    background: var(--rls-scrim);
     backdrop-filter: blur(2px);
     transition:
       opacity 120ms 0ms var(--rls-deceleration-curve),

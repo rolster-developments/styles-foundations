@@ -1,9 +1,9 @@
 // Rolster Technology FieldBox Component
-// v2.4.0
+// v2.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 08/Sep/2022
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-field-box {
   --pvt-body-background: var(--rlc-field-box-body-background, transparent);
@@ -25,7 +25,7 @@
 
   --pvt-body-border-disabled: var(
     --rlc-field-box-body-border-disabled,
-    var(--rls-app-border-1-300)
+    var(--rls-border-1) solid var(--rls-disabled-outline)
   );
 
   --pvt-body-shadow: none;
@@ -49,8 +49,6 @@
   }
 
   &--disabled {
-    --pvt-label-opacity: 0.5;
-
     --pvt-body-border: var(--pvt-body-border-disabled);
   }
 

@@ -1,9 +1,9 @@
 // Rolster Technology Slider Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-slider {
   --pvt-thumb-background: var(--rls-theme-gradient-400);
@@ -15,7 +15,16 @@
   }
 
   &--disabled {
-    opacity: 0.4;
+    --pvt-thumb-background: var(--rls-disabled-content);
+    --pvt-thumb-color: var(--rls-surface);
+
+    .rls-slider__track {
+      background: var(--rls-disabled-container);
+
+      &__on {
+        background: var(--rls-disabled-content);
+      }
+    }
   }
 
   &__label {

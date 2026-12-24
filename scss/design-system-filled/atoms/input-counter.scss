@@ -1,9 +1,9 @@
 // Rolster Technology InputCounter Component
-// v1.0.1
+// v1.1.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 15/May/2026
-// Updated: 19/Nov/2026
+// Updated: 24/Dic/2026
 
 .rls-input-counter {
   --pvt-body-border: var(--rlc-input-counter-border, transparent);
@@ -30,7 +30,6 @@
   }
 
   &--disabled {
-    --pvt-body-opacity: 0.75;
-    --pvt-body-background: var(--rls-app-color-100);
+    --pvt-body-background: var(--rls-disabled-container);
   }
 }

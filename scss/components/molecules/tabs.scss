@@ -1,9 +1,9 @@
 // Rolster Technology Tabs Component
-// v1.4.0
+// v1.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-tabs {
   --pvt-children-font-color: var(--rls-app-color-800);
@@ -15,7 +15,6 @@
   --pvt-badge-dimension: var(--rls-sizing-x8);
   --pvt-badge-font-size: var(--rls-caption-font-size);
   --pvt-badge-letter-spacing: var(--rls-caption-letter-spacing);
-  --pvt-badge-opacity: 1;
 
   --rlc-badge-dimension: var(--pvt-badge-dimension);
   --rlc-badge-font-size: var(--pvt-badge-font-size);
@@ -50,10 +49,6 @@
     cursor: pointer;
     transition: all 240ms var(--rls-standard-curve);
 
-    .rls-badge {
-      opacity: var(--pvt-badge-opacity);
-    }
-
     &:focus-visible {
       outline: var(--rls-focus-ring);
       outline-offset: calc(var(--rls-sizing-x1) * -1);
@@ -70,12 +65,18 @@
     }
 
     &--disabled {
-      --pvt-badge-opacity: 0.5;
-
-      color: var(--rls-app-color-400);
+      color: var(--rls-disabled-content);
       font-weight: var(--rls-font-weight-regular);
       background: transparent;
       cursor: not-allowed;
+
+      .rls-badge {
+        --rls-theme-main: var(--rls-disabled-container);
+        --rls-theme-on-main: var(--rls-disabled-content);
+        --rls-theme-container: var(--rls-disabled-container);
+        --rls-theme-on-container: var(--rls-disabled-content);
+        --rls-theme-gradient-400: var(--rls-disabled-container);
+      }
     }
   }
 

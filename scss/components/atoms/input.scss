@@ -1,9 +1,9 @@
 // Rolster Technology Input Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-input {
   --pvt-font-color: var(--rlc-input-font-color, var(--rls-app-color-900));
@@ -18,7 +18,6 @@
   --pvt-text-align: var(--rlc-input-text-align, left);
 
   --pvt-value-font-color: var(--pvt-font-color);
-  --pvt-value-opacity: 1;
   --pvt-component-font-color: transparent;
   --pvt-selection-background: transparent;
   --pvt-selection-font-color: transparent;
@@ -37,7 +36,7 @@
   }
 
   &--disabled {
-    --pvt-value-opacity: 0.5;
+    --pvt-value-font-color: var(--rls-disabled-content);
   }
 
   &__component {
@@ -82,8 +81,8 @@
       pointer-events: none;
     }
 
-    &:disabled {
-      opacity: 0.5;
+    &:disabled::placeholder {
+      color: var(--rls-disabled-content);
     }
   }
 
@@ -98,7 +97,6 @@
     pointer-events: none;
     overflow: hidden;
     white-space: nowrap;
-    opacity: var(--pvt-value-opacity);
     color: var(--pvt-value-font-color);
     font-weight: var(--rls-font-weight-medium);
     font-size: var(--pvt-font-size);

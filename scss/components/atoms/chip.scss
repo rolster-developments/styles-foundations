@@ -1,9 +1,9 @@
 // Rolster Technology Chip Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 07/Oct/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-chip {
   --pvt-min-height: var(--rlc-chip-min-height, var(--rls-sizing-x12));
@@ -43,7 +43,10 @@
   }
 
   &--disabled {
-    opacity: 0.5;
+    --rlc-icon-color: var(--rls-disabled-content);
+
+    color: var(--rls-disabled-content);
+    background: var(--rls-disabled-container);
   }
 
   &__body {

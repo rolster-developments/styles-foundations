@@ -1,9 +1,9 @@
 // Rolster Technology Field Box Component
-// v1.5.0
+// v1.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-field-box {
   --pvt-body-background: var(
@@ -24,7 +24,7 @@
   );
   --pvt-body-border-disabled: var(
     --rlc-field-box-body-border-disabled,
-    var(--rls-app-border-1-200)
+    var(--rls-border-1) solid var(--rls-disabled-outline)
   );
   --pvt-body-shadow: none;
 
@@ -51,12 +51,11 @@
   }
 
   &--disabled {
-    --pvt-label-opacity: 1;
-    --pvt-body-opacity: 1;
+    --pvt-label-font-color: var(--rls-disabled-content);
     --pvt-body-border: var(--pvt-body-border-disabled);
 
-    --rlc-input-font-color: var(--rls-app-color-400);
-    --rlc-area-text-font-color: var(--rls-app-color-400);
+    --rlc-input-font-color: var(--rls-disabled-content);
+    --rlc-area-text-font-color: var(--rls-disabled-content);
   }
 
   &__label {

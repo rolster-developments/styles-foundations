@@ -1,9 +1,9 @@
 // Rolster Technology RadiobuttonLabel Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 19/Nov/2026
+// Updated: 24/Dic/2026
 
 .rls-label-radiobutton {
   --pvt-dimension: var(
@@ -30,7 +30,10 @@
     var(--rls-sizing-x12)
   );
   --pvt-gap: var(--rls-sizing-x4);
-  --pvt-text-opacity: 1;
+  --pvt-text-color: var(
+    --rlc-label-radiobutton-font-color,
+    var(--rls-app-color-500)
+  );
   --pvt-text-overflow: hidden;
   --pvt-text-white-space: nowrap;
   --pvt-text-text-overflow: ellipsis;
@@ -40,7 +43,7 @@
   align-items: center;
 
   &--disabled {
-    --pvt-text-opacity: 0.5;
+    --pvt-text-color: var(--rls-disabled-content);
   }
 
   &--reverse {
@@ -64,9 +67,8 @@
     font-weight: var(--rls-font-weight-medium);
     letter-spacing: var(--pvt-label-letter-spacing);
     line-height: var(--pvt-label-line-height);
-    color: var(--rlc-label-radiobutton-font-color, var(--rls-app-color-500));
+    color: var(--pvt-text-color);
     user-select: none;
-    opacity: var(--pvt-text-opacity);
     overflow: hidden;
 
     & > p {

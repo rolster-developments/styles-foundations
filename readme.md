@@ -203,7 +203,17 @@ over `container`, and `--rls-theme-layer-hover`, `-layer-focus` and
 neutral has `--rls-surface-layer-hover`, `-focus` and `-pressed` from
 `on-surface`. A filled surface therefore lightens on hover in light and
 darkens in dark, as in Material, instead of jumping a palette step.
-`colors:check` keeps the text at 3 on the hover and pressed layers. Keyboard
+`colors:check` keeps the text at 3 on the hover and pressed layers. Two more
+state values follow Material: `--rls-state-disabled-content` (38%) and
+`--rls-state-disabled-container` (12%) give `--rls-disabled-content`,
+`--rls-disabled-container` and `--rls-disabled-outline` as `on-surface` at
+that opacity; every disabled state paints with them instead of lowering the
+opacity of the element, so a disabled control keeps its shape and reads the
+same in the four skins. The color swatch of `led-color` is the one exception,
+since dimming is the only way to disable a color. And `--rls-state-scrim` (32%) over `--rls-scrim-rgb` (black)
+gives `--rls-scrim`, the neutral veil behind modals, sheets, the navbar drawer
+and the floating lists; `--rls-theme-backdrop-400` and `-900` stay for a
+themed veil. Keyboard
 focus is `--rls-focus-ring`, a 3px solid outline in `--rls-theme-outline`,
 with `--rls-focus-ring-offset` at 2px.
 

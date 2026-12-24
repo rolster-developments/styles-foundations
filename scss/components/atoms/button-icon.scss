@@ -1,9 +1,9 @@
 // Rolster Technology ButtonIcon Component
-// v1.2.1
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 19/Nov/2026
+// Updated: 24/Dic/2026
 
 .rls-button-icon {
   --pvt-dimension: var(--rlc-button-icon-dimension, var(--rls-sizing-x16));
@@ -33,7 +33,9 @@
   }
 
   &:disabled {
-    opacity: 0.5;
+    --rlc-icon-color: var(--rls-disabled-content);
+
+    color: var(--rls-disabled-content);
     cursor: not-allowed;
   }
 

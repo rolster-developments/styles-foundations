@@ -1,14 +1,14 @@
 // Rolster Technology FieldBox Component
-// v2.5.0
+// v2.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-field-box {
   --pvt-body-background-disabled: var(
     --rlc-field-box-body-background-disabled,
-    var(--rls-app-color-100)
+    var(--rls-disabled-container)
   );
 
   --pvt-label-font-color: var(
@@ -36,8 +36,6 @@
   --pvt-helper-letter-spacing: var(--rls-overline-letter-spacing);
   --pvt-helper-line-height: var(--rls-overline-line-height);
   --pvt-error-padding: 0rem var(--rls-sizing-x4);
-  --pvt-label-opacity: 1;
-  --pvt-body-opacity: 1;
 
   --rlc-button-action-dimension: var(--pvt-action-dimension);
 
@@ -59,8 +57,7 @@
   }
 
   &--disabled {
-    --pvt-body-opacity: 0.75;
-
+    --pvt-label-font-color: var(--rls-disabled-content);
     --pvt-body-background: var(--pvt-body-background-disabled);
   }
 
@@ -74,7 +71,6 @@
     width: 100%;
     box-sizing: border-box;
     color: var(--pvt-label-font-color);
-    opacity: var(--pvt-label-opacity);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -103,7 +99,6 @@
     column-gap: var(--rls-sizing-x2);
     overflow: hidden;
     background: var(--pvt-body-background);
-    opacity: var(--pvt-body-opacity);
     padding: var(--rlc-field-box-body-padding, 0rem);
     box-sizing: border-box;
     box-shadow: var(--pvt-body-shadow);

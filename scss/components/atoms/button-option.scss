@@ -1,9 +1,9 @@
 // Rolster Technology ButtonOption Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-button-option {
   --pvt-span-color: var(--rls-app-color-800);
@@ -34,7 +34,15 @@
   }
 
   &:disabled {
-    opacity: 0.5;
+    --pvt-span-color: var(--rls-disabled-content);
+    --rlc-icon-color: var(--rls-disabled-content);
+
+    border-color: var(--rls-disabled-outline);
+  }
+
+  &--checked:disabled {
+    background: var(--rls-disabled-container);
+    border-color: transparent;
   }
 
   &--checked {

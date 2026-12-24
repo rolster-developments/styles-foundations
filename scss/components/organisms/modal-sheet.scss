@@ -1,9 +1,9 @@
 // Rolster Technology ModalSheet Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-modal-sheet {
   --pvt-duration-enter: var(
@@ -95,10 +95,7 @@
     bottom: 0rem;
     opacity: var(--pvt-backdrop-opacity);
     z-index: var(--rls-elevation-backdrop);
-    background: var(
-      --rlc-modal-sheet-backdrop-color,
-      var(--rls-theme-backdrop-400)
-    );
+    background: var(--rlc-modal-sheet-backdrop-color, var(--rls-scrim));
     backdrop-filter: var(
       --rlc-modal-sheet-backdrop-filter,
       blur(var(--pvt-backdrop-blur))

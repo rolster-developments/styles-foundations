@@ -1,9 +1,9 @@
 // Rolster Technology Check Box Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-checkbox {
   --pvt-background: var(--rls-app-color-050);
@@ -26,17 +26,13 @@
   }
 
   &--disabled {
-    --pvt-background: color-mix(
-      in srgb,
-      var(--rls-app-color-200) 45%,
-      var(--rls-app-color-050)
-    );
-    --pvt-border: var(--rls-border-1) solid transparent;
-
-    opacity: 1;
+    --pvt-background: transparent;
+    --pvt-border: var(--rls-border-1) solid var(--rls-disabled-outline);
 
     &.rls-checkbox--checked {
-      --rlc-icon-color: var(--rls-app-color-400);
+      --rlc-icon-color: var(--rls-surface);
+      --pvt-background: var(--rls-disabled-content);
+      --pvt-border: var(--rls-border-1) solid transparent;
     }
   }
 
