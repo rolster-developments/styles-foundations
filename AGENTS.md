@@ -111,6 +111,12 @@ existing file, so bump the version and date there before running it.
   and dim is dark with its four surfaces lifted ten tones (16 · 22 · 30 · 38)
   and `400`/`500` at 50 and 62. Dark is no longer a mirror of light: `500`
   reaches 4.5 as text on `050` in the three modes.
+- `LAYERS` derives `main-hover`, `main-pressed`, `container-hover` and
+  `container-pressed` by mixing the `on-*` role over its surface at
+  `STATE_HOVER` (0.08) and `STATE_PRESSED` (0.10), the same `color-mix` that
+  `themes.scss` writes; `PAIRS` carries the minimum of each pair, 4.5 for the
+  resting surfaces and 3 for the layers. The hover and pressed roles are no
+  longer palette steps, so `theme_roles` does not list them.
 - `SURFACES` holds the Material 3 surface roles as tones (CIELAB L*) per
   mode; `tone_to_hex` renders them on the slate hue of `app` and
   `surface_block` writes them next to the app scale. `SURFACE_PAIRS` lists the

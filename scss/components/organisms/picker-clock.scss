@@ -1,5 +1,5 @@
 // Rolster Technology PickerClock Component
-// v2.4.0
+// v2.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -46,7 +46,7 @@
       appearance: none;
 
       &:focus-visible {
-        outline: var(--rls-app-border-2-500);
+        outline: var(--rls-focus-ring);
         outline-offset: var(--rls-sizing-x1);
       }
 
@@ -88,7 +88,7 @@
       appearance: none;
 
       &:focus-visible {
-        outline: var(--rls-app-border-2-500);
+        outline: var(--rls-focus-ring);
         outline-offset: var(--rls-sizing-x1);
       }
 

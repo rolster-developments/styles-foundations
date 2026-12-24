@@ -7,11 +7,7 @@
 
 .rls-button-option {
   --pvt-span-color: var(--rls-app-color-600);
-  --pvt-background-hover: color-mix(
-    in srgb,
-    var(--rls-theme-main) 8%,
-    transparent
-  );
+  --pvt-background-hover: var(--rls-theme-layer-hover);
   --rlc-icon-color: var(--rls-app-color-500);
 
   border: none;

@@ -41,6 +41,16 @@
     --pvt-raised-background: var(--rls-theme-main-hover);
   }
 
+  &:not(:disabled):active {
+    --pvt-ghost-background: var(--rls-surface-layer-pressed);
+    --pvt-flat-background: color-mix(
+      in srgb,
+      var(--rls-theme-main) 20%,
+      var(--rls-app-color-050)
+    );
+    --pvt-raised-background: var(--rls-theme-main-pressed);
+  }
+
   &:disabled {
     --pvt-button-content-box-shadow: none;
 

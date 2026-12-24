@@ -1,9 +1,9 @@
 // Rolster Technology PickerColor Component
-// v1.1.1
+// v1.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
-// Updated: 20/Nov/2026
+// Updated: 23/Dic/2026
 
 .rls-picker-color {
   position: relative;
@@ -38,7 +38,7 @@
     box-sizing: border-box;
 
     &:focus-visible {
-      outline: var(--rls-app-border-2-500);
+      outline: var(--rls-focus-ring);
       outline-offset: var(--rls-sizing-x1);
     }
   }
@@ -86,7 +86,7 @@
       border-radius: var(--rls-sizing-x5);
 
       &:focus-visible {
-        outline: var(--rls-app-border-2-500);
+        outline: var(--rls-focus-ring);
         outline-offset: var(--rls-sizing-x1);
       }
 

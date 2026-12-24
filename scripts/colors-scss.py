@@ -1,5 +1,5 @@
 # Rolster Technology Colors SCSS
-# v1.6.0
+# v1.7.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
@@ -18,11 +18,23 @@ CONTRAST = 4.5
 CONTRAST_GRAPHIC = 3
 
 PAIRS = [
-    ('on-main', 'main'),
-    ('on-main', 'main-hover'),
-    ('on-container', 'container'),
-    ('on-container', 'container-hover'),
+    ('on-main', 'main', CONTRAST),
+    ('on-main', 'main-hover', CONTRAST_GRAPHIC),
+    ('on-main', 'main-pressed', CONTRAST_GRAPHIC),
+    ('on-container', 'container', CONTRAST),
+    ('on-container', 'container-hover', CONTRAST_GRAPHIC),
+    ('on-container', 'container-pressed', CONTRAST_GRAPHIC),
 ]
+
+STATE_HOVER = 0.08
+STATE_PRESSED = 0.10
+
+LAYERS = {
+    'main-hover': ('on-main', 'main', STATE_HOVER),
+    'main-pressed': ('on-main', 'main', STATE_PRESSED),
+    'container-hover': ('on-container', 'container', STATE_HOVER),
+    'container-pressed': ('on-container', 'container', STATE_PRESSED),
+}
 
 STEPS = [950, 900, 800, 700, 600, 500, 400, 300, 200, 100, 50]
 
@@ -310,6 +322,15 @@ def luminance(color: str) -> float:
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
+def mix(front: str, back: str, amount: float) -> str:
+    channels = (
+        round(int(front[i:i + 2], 16) * amount + int(back[i:i + 2], 16) * (1 - amount))
+        for i in (1, 3, 5)
+    )
+
+    return '#%02x%02x%02x' % tuple(channels)
+
+
 def contrast(first: str, second: str) -> float:
     low, high = sorted((luminance(first), luminance(second)))
 
@@ -338,7 +359,7 @@ def contrast_failures() -> list[str]:
 
     for mode in ('light', 'dim', 'dark'):
         roles = theme_roles(mode)
-        pairs = [(front, back, None, CONTRAST) for front, back in PAIRS]
+        pairs = [(front, back, None, minimum) for front, back, minimum in PAIRS]
         pairs.append(('main', 'app-color-050', APP[mode][-1], CONTRAST))
         pairs.append(('accent', 'app-color-050', APP[mode][-1], CONTRAST_GRAPHIC))
 
@@ -353,8 +374,13 @@ def contrast_failures() -> list[str]:
         for name, source in THEMES:
             colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))[1]))
 
+            resolved = {role: colors[step] for role, step in roles.items()}
+
+            for layer, (front, back, amount) in LAYERS.items():
+                resolved[layer] = mix(resolved[front], resolved[back], amount)
+
             for front, back, surface, minimum in pairs:
-                value = contrast(colors[roles[front]], surface or colors[roles[back]])
+                value = contrast(resolved[front], surface or resolved[back])
 
                 if value < minimum:
                     failures.append(f'{mode:<6}{name:<12}{front} on {back}: {value:.2f}, minimum {minimum}')

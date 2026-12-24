@@ -32,6 +32,12 @@
     --pvt-raised-border: none;
   }
 
+  &:not(:disabled):active {
+    --pvt-ghost-background: var(--rls-theme-main-pressed);
+    --pvt-flat-background: var(--rls-theme-main-pressed);
+    --pvt-raised-background: var(--rls-theme-main-pressed);
+  }
+
   &:disabled {
     --pvt-button-content-box-shadow: none;
 

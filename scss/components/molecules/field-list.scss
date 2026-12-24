@@ -249,7 +249,7 @@
     pointer-events: var(--pvt-element-pointer-events);
 
     &:not(:hover):focus {
-      background: color-mix(in srgb, var(--rls-theme-main) 8%, transparent);
+      background: var(--rls-theme-layer-focus);
     }
   }
 
@@ -308,11 +308,15 @@
       letter-spacing: var(--pvt-action-letter-spacing);
 
       &:hover:not(:disabled) {
-        background: color-mix(in srgb, var(--rls-theme-main) 8%, transparent);
+        background: var(--rls-theme-layer-hover);
+      }
+
+      &:active:not(:disabled) {
+        background: var(--rls-theme-layer-pressed);
       }
 
       &:focus-visible:not(:disabled) {
-        background: color-mix(in srgb, var(--rls-theme-main) 8%, transparent);
+        background: var(--rls-theme-layer-focus);
       }
 
       &:disabled {

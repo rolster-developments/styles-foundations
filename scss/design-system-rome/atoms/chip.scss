@@ -1,5 +1,5 @@
 // Rolster Technology Chip Component
-// v1.4.0
+// v1.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
@@ -7,10 +7,7 @@
 
 .rls-chip {
   --pvt-font-color: var(--rlc-chip-font-color, var(--rls-theme-main));
-  --pvt-background: var(
-    --rlc-chip-background,
-    color-mix(in srgb, var(--rls-theme-main) 8%, transparent)
-  );
+  --pvt-background: var(--rlc-chip-background, var(--rls-theme-layer-hover));
 
   --pvt-contrasted-font-color: var(
     --rlc-chip-contrasted-font-color,

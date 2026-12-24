@@ -1,5 +1,5 @@
 // Rolster Technology Picker Day Range Component
-// v1.3.0
+// v1.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
@@ -16,11 +16,7 @@
 
   &__element {
     &--ranged {
-      --pvt-span-nothover-background: color-mix(
-        in srgb,
-        var(--rls-theme-main) 8%,
-        transparent
-      );
+      --pvt-span-nothover-background: var(--rls-theme-layer-hover);
       --pvt-span-nothover-font-color: var(--rls-theme-main);
     }
 
@@ -36,7 +32,7 @@
 
     &:not(:disabled) > .rls-picker-day-range__element__span:hover {
       color: var(--rls-theme-main);
-      background: color-mix(in srgb, var(--rls-theme-main) 8%, transparent);
+      background: var(--rls-theme-layer-hover);
     }
 
     &__span {

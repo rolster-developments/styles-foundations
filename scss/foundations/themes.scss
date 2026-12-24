@@ -1,5 +1,5 @@
 // Rolster Technology Themes Foundations
-// v6.4.0
+// v6.5.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 03/Mar/2022
@@ -56,13 +56,9 @@
 
   --rls-theme-main: var(--rls-#{$theme}-color-700);
 
-  --rls-theme-main-hover: var(--rls-#{$theme}-color-800);
-
   --rls-theme-on-main: var(--rls-#{$theme}-color-050);
 
   --rls-theme-container: var(--rls-#{$theme}-color-100);
-
-  --rls-theme-container-hover: var(--rls-#{$theme}-color-200);
 
   --rls-theme-on-container: var(--rls-#{$theme}-color-800);
 
@@ -116,13 +112,9 @@
 
   --rls-theme-main: var(--rls-#{$theme}-color-300);
 
-  --rls-theme-main-hover: var(--rls-#{$theme}-color-200);
-
   --rls-theme-on-main: var(--rls-#{$theme}-color-950);
 
   --rls-theme-container: var(--rls-#{$theme}-color-800);
-
-  --rls-theme-container-hover: var(--rls-#{$theme}-color-700);
 
   --rls-theme-on-container: var(--rls-#{$theme}-color-100);
 
@@ -144,10 +136,6 @@
     var(--rls-#{$theme}-color-800);
 
   --rls-theme-gradient-100: var(--rls-#{$theme}-gradient-800);
-
-  --rls-theme-container: var(--rls-#{$theme}-color-700);
-
-  --rls-theme-container-hover: var(--rls-#{$theme}-color-800);
 
   --rls-theme-outline-variant: var(--rls-#{$theme}-color-800);
 }
@@ -183,6 +171,48 @@
 
   @include rolster-border-theme($theme, 1, 500);
   @include rolster-border-theme($theme, 4, 400);
+
+  --rls-theme-main-hover: color-mix(
+    in srgb,
+    var(--rls-theme-on-main) var(--rls-state-hover),
+    var(--rls-theme-main)
+  );
+
+  --rls-theme-main-pressed: color-mix(
+    in srgb,
+    var(--rls-theme-on-main) var(--rls-state-pressed),
+    var(--rls-theme-main)
+  );
+
+  --rls-theme-container-hover: color-mix(
+    in srgb,
+    var(--rls-theme-on-container) var(--rls-state-hover),
+    var(--rls-theme-container)
+  );
+
+  --rls-theme-container-pressed: color-mix(
+    in srgb,
+    var(--rls-theme-on-container) var(--rls-state-pressed),
+    var(--rls-theme-container)
+  );
+
+  --rls-theme-layer-hover: color-mix(
+    in srgb,
+    var(--rls-theme-main) var(--rls-state-hover),
+    transparent
+  );
+
+  --rls-theme-layer-focus: color-mix(
+    in srgb,
+    var(--rls-theme-main) var(--rls-state-focus),
+    transparent
+  );
+
+  --rls-theme-layer-pressed: color-mix(
+    in srgb,
+    var(--rls-theme-main) var(--rls-state-pressed),
+    transparent
+  );
 }
 
 $rolster-themes: (
@@ -218,6 +248,36 @@ body {
   @include rolster-theme-light('primary');
 
   --rls-surface-tint: var(--rls-theme-main);
+
+  --rls-state-hover: 8%;
+
+  --rls-state-focus: 10%;
+
+  --rls-state-pressed: 10%;
+
+  --rls-state-dragged: 16%;
+
+  --rls-focus-ring: 3px solid var(--rls-theme-outline);
+
+  --rls-focus-ring-offset: 2px;
+
+  --rls-surface-layer-hover: color-mix(
+    in srgb,
+    var(--rls-on-surface) var(--rls-state-hover),
+    transparent
+  );
+
+  --rls-surface-layer-focus: color-mix(
+    in srgb,
+    var(--rls-on-surface) var(--rls-state-focus),
+    transparent
+  );
+
+  --rls-surface-layer-pressed: color-mix(
+    in srgb,
+    var(--rls-on-surface) var(--rls-state-pressed),
+    transparent
+  );
 
   --rls-app-backdrop-filter: rgba(255, 255, 255, 0.6);
 

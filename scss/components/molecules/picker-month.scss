@@ -1,5 +1,5 @@
 // Rolster Technology MonthPicker Component
-// v2.5.0
+// v2.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -38,7 +38,7 @@
     appearance: none;
 
     &:focus-visible {
-      outline: var(--rls-app-border-2-500);
+      outline: var(--rls-focus-ring);
       outline-offset: calc(var(--rls-sizing-x1) * -1);
     }
 
@@ -48,6 +48,11 @@
     &:hover:not(:disabled) {
       color: var(--rls-theme-on-main);
       background: var(--rls-theme-main-hover);
+    }
+
+    &:active:not(:disabled) {
+      color: var(--rls-theme-on-main);
+      background: var(--rls-theme-main-pressed);
     }
 
     &--selected {

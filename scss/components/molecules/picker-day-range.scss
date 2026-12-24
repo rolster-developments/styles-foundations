@@ -1,5 +1,5 @@
 // Rolster Technology DayRangePicker Component
-// v2.3.0
+// v2.4.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -68,7 +68,7 @@
     appearance: none;
 
     &:focus-visible {
-      outline: var(--rls-app-border-2-500);
+      outline: var(--rls-focus-ring);
       outline-offset: calc(var(--rls-sizing-x1) * -1);
     }
 
@@ -85,6 +85,11 @@
     &:not(:disabled) > .rls-picker-day-range__element__span:hover {
       color: var(--rls-theme-on-main);
       background: var(--rls-theme-main-hover);
+    }
+
+    &:not(:disabled):active > .rls-picker-day-range__element__span {
+      color: var(--rls-theme-on-main);
+      background: var(--rls-theme-main-pressed);
     }
 
     &__span {

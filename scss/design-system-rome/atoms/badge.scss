@@ -9,11 +9,7 @@
   --pvt-font-color: var(--rlc-badge-font-color, var(--rls-theme-on-main));
   --pvt-background: var(--rlc-badge-background, var(--rls-theme-gradient-400));
   --pvt-contrasted-font-color: var(--rls-theme-main);
-  --pvt-contrasted-background: color-mix(
-    in srgb,
-    var(--rls-theme-main) 8%,
-    transparent
-  );
+  --pvt-contrasted-background: var(--rls-theme-layer-hover);
 
   font-size: var(--rlc-badge-font-size, var(--rls-caption-font-size));
   font-weight: var(--rlc-badge-font-weight, var(--rls-font-weight-bold));

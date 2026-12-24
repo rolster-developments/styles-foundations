@@ -1,5 +1,5 @@
 // Rolster Technology PickerSelectorTitle Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -38,7 +38,7 @@
       }
 
       &:focus-visible {
-        outline: var(--rls-app-border-2-500);
+        outline: var(--rls-focus-ring);
         outline-offset: var(--rls-sizing-x1);
       }
     }

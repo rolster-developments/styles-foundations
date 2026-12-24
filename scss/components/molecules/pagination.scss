@@ -60,6 +60,11 @@
       background: var(--rls-theme-container-hover);
       color: var(--rls-theme-on-container);
     }
+
+    &:active:not(:disabled) {
+      background: var(--rls-theme-container-pressed);
+      color: var(--rls-theme-on-container);
+    }
   }
 
   &__description {

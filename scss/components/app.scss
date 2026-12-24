@@ -1,5 +1,5 @@
 // Rolster Technology App Component
-// v3.5.0
+// v3.6.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 28/May/2026
@@ -166,7 +166,7 @@
       appearance: none;
 
       &:focus-visible {
-        outline: var(--rls-app-border-2-500);
+        outline: var(--rls-focus-ring);
         outline-offset: calc(var(--rls-sizing-x1) * -1);
       }
 
