@@ -1,9 +1,9 @@
 // Rolster Technology Colors Foundations
-// v2.16.0
+// v2.17.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 03/Mar/2022
-// Updated: 24/Nov/2026
+// Updated: 24/Dic/2026
 
 @use 'helpers' as helpers;
 
@@ -418,5 +418,27 @@ body {
     --rls-inverse-surface: #e1e2e5;
 
     --rls-inverse-on-surface: #233144;
+  }
+
+  &[app-contrast='medium'] {
+    --rls-on-surface-variant: #233144;
+
+    &[app-theme='dark'],
+    &[app-theme='dim'] {
+      --rls-on-surface-variant: #e1e2e5;
+    }
+  }
+
+  &[app-contrast='high'] {
+    --rls-on-surface: #000003;
+
+    --rls-on-surface-variant: #000003;
+
+    &[app-theme='dark'],
+    &[app-theme='dim'] {
+      --rls-on-surface: #ffffff;
+
+      --rls-on-surface-variant: #ffffff;
+    }
   }
 }

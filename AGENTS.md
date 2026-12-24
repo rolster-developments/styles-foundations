@@ -115,6 +115,11 @@ existing file, so bump the version and date there before running it.
   the one that does not change with `app-theme`, and `FIXED_PAIRS` checks
   `on-fixed` and `on-fixed-variant` at 4.5 on `fixed` and `fixed-dim` once per
   palette.
+- `contrast_roles()` reads the `$rolster-contrast-roles` map of `themes.scss`
+  (the `medium` and `high` steps per light/dark base) and `LEVEL_MINIMUMS`
+  sets the minimum per level: standard and medium 4.5/3, high 7/4.5. The
+  check runs the role pairs once per level and mode; `SURFACE_LEVELS` lifts
+  `on-surface` and `on-surface-variant` the same way.
 - `LAYERS` derives `main-hover`, `main-pressed`, `container-hover` and
   `container-pressed` by mixing the `on-*` role over its surface at
   `STATE_HOVER` (0.08) and `STATE_PRESSED` (0.10), the same `color-mix` that

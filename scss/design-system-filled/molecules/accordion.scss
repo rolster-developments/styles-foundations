@@ -1,9 +1,9 @@
 // Rolster Technology Accordion Component
-// v1.2.0
+// v1.3.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 29/Abr/2026
-// Updated: 23/Dic/2026
+// Updated: 24/Dic/2026
 
 .rls-accordion {
   --pvt-background: var(--rls-theme-container);
@@ -15,6 +15,7 @@
   );
   --pvt-header-radius: var(--rls-sizing-x6);
   --pvt-indicator-color: var(--rls-theme-on-container);
+  --pvt-content-font-color: var(--rls-on-surface);
 
   &__body {
     transform: translateY(0rem);

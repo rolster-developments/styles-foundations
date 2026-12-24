@@ -1,5 +1,5 @@
 # Rolster Technology Colors SCSS
-# v1.8.0
+# v1.9.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
@@ -25,6 +25,23 @@ PAIRS = [
     ('on-container', 'container-hover', CONTRAST_GRAPHIC),
     ('on-container', 'container-pressed', CONTRAST_GRAPHIC),
 ]
+
+SURFACE_LEVELS = {
+    'medium': {
+        'light': {'on-surface-variant': 20},
+        'dark': {'on-surface-variant': 90},
+    },
+    'high': {
+        'light': {'on-surface': 0, 'on-surface-variant': 0},
+        'dark': {'on-surface': 100, 'on-surface-variant': 100},
+    },
+}
+
+LEVEL_MINIMUMS = {
+    'standard': (CONTRAST, CONTRAST_GRAPHIC),
+    'medium': (CONTRAST, CONTRAST_GRAPHIC),
+    'high': (7, CONTRAST),
+}
 
 FIXED_PAIRS = [
     ('on-fixed', 'fixed', CONTRAST),
@@ -256,6 +273,16 @@ def surface_block(mode: str, indent: str) -> list[str]:
     return lines
 
 
+def level_block(roles: dict[str, int], indent: str) -> list[str]:
+    lines = []
+
+    for role, tone in roles.items():
+        lines.append(f'{indent}--rls-{role}: {tone_to_hex(tone)};')
+        lines.append('')
+
+    return lines
+
+
 def ramp(base: str) -> tuple[int, list[str]]:
     lightness, chroma, hue = to_oklch(base)
     anchor = min(range(len(STEPS)), key=lambda i: abs(LADDER[i] - lightness))
@@ -318,6 +345,13 @@ def render(header: list[str]) -> str:
         lines += surface_block(mode, '    ')
         lines[-1:] = ['  }', '']
 
+    for level, bases in SURFACE_LEVELS.items():
+        lines += [f"  &[app-contrast='{level}'] {{"]
+        lines += level_block(bases['light'], '    ')
+        lines += ["    &[app-theme='dark'],", "    &[app-theme='dim'] {"]
+        lines += level_block(bases['dark'], '      ')
+        lines[-1:] = ['    }', '  }', '']
+
     lines[-1:] = ['}']
 
     return '\n'.join(lines) + '\n'
@@ -361,6 +395,31 @@ def theme_roles(mode: str) -> dict[str, int]:
     return roles
 
 
+def contrast_roles() -> dict[str, dict[str, dict[str, int]]]:
+    block = re.search(
+        r'\$rolster-contrast-roles: \((.*?)\n\);',
+        ROLES.read_text(),
+        re.DOTALL,
+    ).group(1)
+
+    levels = {}
+
+    for level in ('medium', 'high'):
+        section = block[block.index(f"'{level}'"):]
+        levels[level] = {}
+
+        for base in ('light', 'dark'):
+            inner = section[section.index(f"'{base}'"):]
+            inner = inner[:inner.index(')')]
+            levels[level][base] = {
+                role: int(step)
+                for role, step in re.findall(r"'([a-z-]+)': '(\d+)'", inner)
+                if role != 'gradient'
+            }
+
+    return levels
+
+
 def fixed_roles() -> dict[str, int]:
     block = re.search(
         r'@mixin rolster-theme\(\$theme\) \{\n(.*?)\n\}',
@@ -380,6 +439,7 @@ def fixed_roles() -> dict[str, int]:
 def contrast_failures() -> list[str]:
     failures = []
     fixed = fixed_roles()
+    levels = contrast_roles()
 
     for name, source in THEMES:
         colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))[1]))
@@ -390,33 +450,45 @@ def contrast_failures() -> list[str]:
             if value < minimum:
                 failures.append(f'{"fixed":<6}{name:<12}{front} on {back}: {value:.2f}, minimum {minimum}')
 
-    for mode in ('light', 'dim', 'dark'):
-        roles = theme_roles(mode)
-        pairs = [(front, back, None, minimum) for front, back, minimum in PAIRS]
-        pairs.append(('main', 'app-color-050', APP[mode][-1], CONTRAST))
-        pairs.append(('accent', 'app-color-050', APP[mode][-1], CONTRAST_GRAPHIC))
+    for level, (text, graphic) in LEVEL_MINIMUMS.items():
+        for mode in ('light', 'dim', 'dark'):
+            base = 'light' if mode == 'light' else 'dark'
+            roles = theme_roles(mode)
+            surfaces = dict(SURFACES[mode])
 
-        surfaces = {role: tone_to_hex(tone) for role, tone in SURFACES[mode].items()}
+            if level != 'standard':
+                roles.update(levels[level][base])
+                surfaces.update(SURFACE_LEVELS[level][base])
 
-        for front, back in SURFACE_PAIRS:
-            value = contrast(surfaces[front], surfaces[back])
+            label = mode if level == 'standard' else f'{mode}/{level}'
+            pairs = [
+                (front, back, None, text if minimum == CONTRAST else graphic)
+                for front, back, minimum in PAIRS
+            ]
+            pairs.append(('main', 'app-color-050', APP[mode][-1], text))
+            pairs.append(('accent', 'app-color-050', APP[mode][-1], graphic))
 
-            if value < CONTRAST:
-                failures.append(f'{mode:<6}{"surfaces":<12}{front} on {back}: {value:.2f}, minimum {CONTRAST}')
+            surfaces = {role: tone_to_hex(tone) for role, tone in surfaces.items()}
 
-        for name, source in THEMES:
-            colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))[1]))
+            for front, back in SURFACE_PAIRS:
+                value = contrast(surfaces[front], surfaces[back])
 
-            resolved = {role: colors[step] for role, step in roles.items()}
+                if value < text:
+                    failures.append(f'{label:<12}{"surfaces":<12}{front} on {back}: {value:.2f}, minimum {text}')
 
-            for layer, (front, back, amount) in LAYERS.items():
-                resolved[layer] = mix(resolved[front], resolved[back], amount)
+            for name, source in THEMES:
+                colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))[1]))
 
-            for front, back, surface, minimum in pairs:
-                value = contrast(resolved[front], surface or resolved[back])
+                resolved = {role: colors[step] for role, step in roles.items()}
 
-                if value < minimum:
-                    failures.append(f'{mode:<6}{name:<12}{front} on {back}: {value:.2f}, minimum {minimum}')
+                for layer, (front, back, amount) in LAYERS.items():
+                    resolved[layer] = mix(resolved[front], resolved[back], amount)
+
+                for front, back, surface, minimum in pairs:
+                    value = contrast(resolved[front], surface or resolved[back])
+
+                    if value < minimum:
+                        failures.append(f'{label:<12}{name:<12}{front} on {back}: {value:.2f}, minimum {minimum}')
 
     return failures
 
