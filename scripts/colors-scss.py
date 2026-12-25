@@ -1,9 +1,9 @@
 # Rolster Technology Colors SCSS
-# v1.10.0
+# v1.11.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
-# Updated: 24/Dic/2026
+# Updated: 25/Dic/2026
 
 import math
 import re
@@ -62,15 +62,7 @@ LAYERS = {
 
 STEPS = [950, 900, 800, 700, 600, 500, 400, 300, 200, 100, 50]
 
-LADDER = [
-    0.271863, 0.392395, 0.443443, 0.511686, 0.597811, 0.676147,
-    0.747710, 0.824965, 0.895499, 0.945721, 0.975624,
-]
-
-CHROMA = [
-    0.424484, 0.607330, 0.726239, 0.867423, 0.994674, 1.000000,
-    0.876628, 0.661196, 0.414569, 0.217046, 0.091128,
-]
+TONES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 99]
 
 APP = {
     'light': [
@@ -87,8 +79,7 @@ APP = {
     ],
 }
 
-PRIMARY = '#1780e0'
-SCHEME_STEP = 600
+PRIMARY = '#3899fc'
 SCHEME_VARIANT = 'tonal-spot'
 
 VARIANTS = {
@@ -144,29 +135,20 @@ THEMES = [
     ('primary', PRIMARY),
     ('secondary', 'scheme'),
     ('tertiary', 'scheme'),
-    ('success', '#07a287'),
-    ('info', '#06b6f1'),
-    ('warning', '#fca549'),
+    ('success', '#25af93'),
+    ('info', '#00a5db'),
+    ('warning', '#d77f00'),
     ('danger', '#f43c3c'),
-    ('berry', '#c026d3'),
+    ('berry', '#dd49f0'),
     ('ross', '#ff4b6e'),
     ('hope', '#65a30d'),
-    ('mountains', [
-        '#1b231e', '#222b25', '#303b34', '#425047', '#54695c', '#6c8375',
-        '#90a898', '#b8cdbf', '#d9e7de', '#edf5f0', '#f8fdfa',
-    ]),
-    ('amaizing', '#eab308'),
-    ('purple', '#5552d9'),
+    ('mountains', '#6c8375'),
+    ('amaizing', '#bd8f00'),
+    ('purple', '#8088ff'),
     ('amber', '#ef6f20'),
-    ('smartness', '#b67959'),
-    ('obsidian', [
-        '#23201a', '#2d281e', '#3e372b', '#544b3b', '#6e624c', '#897b61',
-        '#ae9f82', '#d2c5ae', '#eae2d3', '#f6f2ea', '#fefcf7',
-    ]),
-    ('neutral', [
-        '#1e1e31', '#26263c', '#35354e', '#494964', '#60607d', '#797a95',
-        '#9d9eb7', '#c4c5d8', '#e1e2ee', '#f1f2f8', '#fbfbff',
-    ]),
+    ('smartness', '#c58666'),
+    ('obsidian', '#897b61'),
+    ('neutral', '#797a95'),
 ]
 
 
@@ -217,23 +199,56 @@ def in_gamut(rgb: tuple[float, float, float]) -> bool:
     return all(-0.0005 <= channel <= 1.0005 for channel in rgb)
 
 
+def fit_chroma(lightness: float, chroma: float, hue: float) -> float:
+    if in_gamut(to_rgb(lightness, chroma, hue)):
+        return chroma
+
+    low, high = 0.0, chroma
+
+    for _ in range(30):
+        middle = (low + high) / 2
+
+        if in_gamut(to_rgb(lightness, middle, hue)):
+            low = middle
+        else:
+            high = middle
+
+    return low
+
+
+def rgb_to_hex(rgb: tuple[float, float, float]) -> str:
+    encoded_rgb = (encoded(max(0.0, min(1.0, channel))) for channel in rgb)
+
+    return '#%02x%02x%02x' % tuple(max(0, min(255, round(channel * 255))) for channel in encoded_rgb)
+
+
 def to_hex(lightness: float, chroma: float, hue: float) -> str:
-    if not in_gamut(to_rgb(lightness, chroma, hue)):
-        low, high = 0.0, chroma
+    return rgb_to_hex(to_rgb(lightness, fit_chroma(lightness, chroma, hue), hue))
 
-        for _ in range(30):
-            middle = (low + high) / 2
 
-            if in_gamut(to_rgb(lightness, middle, hue)):
-                low = middle
-            else:
-                high = middle
+def tone_luminance(tone: float) -> float:
+    return ((tone + 16) / 116) ** 3 if tone > 8 else tone / 903.2963
 
-        chroma = low
 
-    rgb = (encoded(max(0.0, min(1.0, channel))) for channel in to_rgb(lightness, chroma, hue))
+def rgb_luminance(rgb: tuple[float, float, float]) -> float:
+    r, g, b = (max(0.0, min(1.0, channel)) for channel in rgb)
 
-    return '#%02x%02x%02x' % tuple(max(0, min(255, round(channel * 255))) for channel in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def tonal_hex(tone: float, chroma: float, hue: float) -> str:
+    target = tone_luminance(tone)
+    low, high = 0.0, 1.0
+
+    for _ in range(40):
+        lightness = (low + high) / 2
+
+        if rgb_luminance(to_rgb(lightness, fit_chroma(lightness, chroma, hue), hue)) < target:
+            low = lightness
+        else:
+            high = lightness
+
+    return to_hex(low, chroma, hue)
 
 
 def lab_to_rgb(tone: float, chroma: float, hue: float) -> tuple[float, float, float]:
@@ -290,16 +305,10 @@ def level_block(roles: dict[str, int], indent: str) -> list[str]:
     return lines
 
 
-def ramp(base: str) -> tuple[int, list[str]]:
-    lightness, chroma, hue = to_oklch(base)
-    anchor = min(range(len(STEPS)), key=lambda i: abs(LADDER[i] - lightness))
+def ramp(seed: str) -> list[str]:
+    _, chroma, hue = to_oklch(seed)
 
-    colors = [
-        base.lower() if i == anchor else to_hex(LADDER[i], chroma * CHROMA[i] / CHROMA[anchor], hue)
-        for i in range(len(STEPS))
-    ]
-
-    return STEPS[anchor], colors
+    return [tonal_hex(tone, chroma, hue) for tone in TONES]
 
 
 def scale_chroma(color: str, factor: float) -> str:
@@ -315,8 +324,7 @@ def primary() -> str:
 
 
 def scheme(name: str) -> str:
-    source = dict(zip(STEPS, ramp(primary())[1]))[SCHEME_STEP]
-    lightness, chroma, hue = to_oklch(source)
+    lightness, chroma, hue = to_oklch(primary())
     factor, rotation = VARIANTS[SCHEME_VARIANT][name]
 
     return to_hex(lightness, chroma * factor, (hue + rotation) % 360)
@@ -356,7 +364,7 @@ def render(header: list[str]) -> str:
     lines += surface_block('light', '  ')
 
     for name, source in THEMES:
-        colors = source if isinstance(source, list) else ramp(base_of(name, source))[1]
+        colors = source if isinstance(source, list) else ramp(base_of(name, source))
         lines += theme_block(name, colors)
 
     for mode in ('dim', 'dark'):
@@ -462,7 +470,7 @@ def contrast_failures() -> list[str]:
     levels = contrast_roles()
 
     for name, source in THEMES:
-        colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))[1]))
+        colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))))
 
         for front, back, minimum in FIXED_PAIRS:
             value = contrast(colors[fixed[front]], colors[fixed[back]])
@@ -497,7 +505,7 @@ def contrast_failures() -> list[str]:
                     failures.append(f'{label:<12}{"surfaces":<12}{front} on {back}: {value:.2f}, minimum {text}')
 
             for name, source in THEMES:
-                colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))[1]))
+                colors = dict(zip(STEPS, source if isinstance(source, list) else ramp(base_of(name, source))))
 
                 resolved = {role: colors[step] for role, step in roles.items()}
 
@@ -519,9 +527,7 @@ def main() -> None:
 
     for name, source in THEMES:
         if isinstance(source, str):
-            base = base_of(name, source)
-            anchor, _ = ramp(base)
-            print(f'{name:<12}{base}  anchor {anchor}' + ('  from primary' if source == 'scheme' else ''))
+            print(f'{name:<12}{base_of(name, source)}' + ('  from primary' if source == 'scheme' else ''))
 
     if '--check' in sys.argv:
         if TARGET.read_text() != content:

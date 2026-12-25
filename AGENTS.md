@@ -139,14 +139,16 @@ existing file, so bump the version and date there before running it.
   the seed chroma when the variant asks for it), the same rule as
   `generateThemeScheme` in
   react-components, so the two must change together. A palette whose value is
-  a single hex is chromatic: the script derives its eleven steps in OKLCH from
-  that base, which stays in the ramp as the step whose lightness is nearest
-  (`LADDER`), scaling the chroma curve (`CHROMA`) so that step keeps the base
-  chroma and clamping to sRGB by reducing chroma only. A palette whose value is
-  a list of eleven hexes is achromatic and goes in verbatim; those sit on the
-  lightness ladder of the `app` scale, not on `LADDER`.
+  a single hex is a seed: the script takes its hue and chroma in OKLCH and
+  builds the Material 3 tonal palette, one fixed tone per step (`TONES`: 950 at
+  10, 900 at 20 … 500 at 60 … 200 at 90, 100 at 95, 050 at 99), where the tone
+  is the CIELAB lightness measured as relative luminance, and sRGB is respected
+  by reducing chroma only. The lightness of the seed does not matter, so the
+  seed is in the ramp only when it already sits on one of those tones; the seeds
+  listed are the `500` of each palette as it was before 25/Dic/2026. Only
+  `standard` keeps a literal list, the `app` scale of light mode.
 
-To change a chromatic palette, change its base hex. To add one, add its tuple
+To change a palette, change its seed hex. To add one, add its tuple
 to `THEMES` and the name to `$rolster-themes` and to the `rolster-border-token`
 list in `scss/foundations/themes.scss`. `npm run colors:check` exits 1 when
 `colors.scss` differs from what the script would write, or when a pair of
@@ -162,11 +164,6 @@ themed `backdrop` tokens.
 as the default theme of a component class; a component listed there must read
 `--rls-theme-*` in its base rule, not only under `[rls-theme]`, or the default
 has no visible effect.
-
-`LADDER` and `CHROMA` are the per-step means measured on the thirteen chromatic
-palettes that existed before the OKLCH regeneration of 20/Nov/2026; they are
-the shared shape of every ramp and should not change without regenerating all
-of them.
 
 ## Testing local changes in a consumer (react-components)
 

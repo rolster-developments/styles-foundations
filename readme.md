@@ -155,8 +155,8 @@ attribute), `dim` and `dark`.
 `secondary` and `tertiary` are not picked by hand: the script derives them
 from `primary` the way `setThemeScheme` does in `@rolster/react-components`,
 `secondary` with the hue of `primary` at 40% of its chroma and `tertiary`
-with that hue rotated 60 degrees at 70%, both from the `600` step of the
-`primary` ramp. Changing the base of `primary` moves the three together, and
+with that hue rotated 60 degrees at 70%, both from the `primary` seed.
+Changing the seed of `primary` moves the three together, and
 `SCHEME_VARIANT` in the script picks one of the six Material 3 variants
 (`tonal-spot`, `vibrant`, `expressive`, `neutral`, `monochrome`, `fidelity`)
 that `generateThemeScheme` also accepts.

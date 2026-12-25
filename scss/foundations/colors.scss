@@ -1,9 +1,9 @@
 // Rolster Technology Colors Foundations
-// v2.17.0
+// v2.18.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 03/Mar/2022
-// Updated: 24/Dic/2026
+// Updated: 25/Dic/2026
 
 @use 'helpers' as helpers;
 
@@ -71,257 +71,257 @@ body {
 
   @include helpers.rolster-theme(
     'primary',
-    #062749,
-    #12477b,
-    #0f5495,
-    #0d67b8,
-    #1780e0,
-    #3899fc,
-    #6bb1ff,
-    #9bcaff,
-    #c4e0ff,
-    #e1efff,
-    #f1f8ff
+    #001b3c,
+    #00315f,
+    #004785,
+    #005fae,
+    #0378d8,
+    #3193f5,
+    #67afff,
+    #9ccaff,
+    #cee5ff,
+    #e7f2ff,
+    #fafcff
   );
 
   @include helpers.rolster-theme(
     'secondary',
-    #1c2835,
-    #35475c,
-    #3f556f,
-    #4d6988,
-    #6182a7,
-    #789ac1,
-    #92b0d3,
-    #b1c8e3,
-    #cfdeef,
-    #e6eef7,
-    #f4f7fb
+    #001c3a,
+    #133251,
+    #2a496a,
+    #416184,
+    #597a9e,
+    #7294b9,
+    #8caed5,
+    #a6caf2,
+    #cee5ff,
+    #e7f2ff,
+    #fafcff
   );
 
   @include helpers.rolster-theme(
     'tertiary',
-    #2f1f39,
-    #533a62,
-    #644476,
-    #7a5491,
-    #9769b2,
-    #b081cc,
-    #c49add,
-    #d7b7eb,
-    #e8d4f5,
-    #f3e8fa,
-    #f9f5fc
+    #320047,
+    #481b5f,
+    #603379,
+    #794b93,
+    #9364ae,
+    #ae7eca,
+    #c998e6,
+    #e3b5ff,
+    #f1dbff,
+    #f8edff,
+    #fefbff
   );
 
   @include helpers.rolster-theme(
     'success',
-    #012f25,
-    #035243,
-    #006251,
-    #007863,
-    #07a287,
-    #25af93,
-    #5ac3a9,
-    #8dd7c3,
-    #bbe8db,
-    #dcf3ec,
-    #f0faf6
+    #002019,
+    #00382d,
+    #005142,
+    #006b58,
+    #008770,
+    #07a388,
+    #3dbfa2,
+    #5edbbd,
+    #7df8d9,
+    #b7ffeb,
+    #f2fffb
   );
 
   @include helpers.rolster-theme(
     'info',
-    #002b3d,
-    #004d68,
-    #005c7c,
-    #007097,
-    #008bba,
-    #00a5db,
-    #06b6f1,
-    #76d3ff,
-    #b3e5ff,
-    #d8f2ff,
-    #eef9ff
+    #001e2c,
+    #003549,
+    #004c68,
+    #006689,
+    #0080ab,
+    #009ccf,
+    #2eb7ee,
+    #72d2ff,
+    #bee9ff,
+    #dff4ff,
+    #f9fdff
   );
 
   @include helpers.rolster-theme(
     'warning',
-    #3c1f00,
-    #663900,
-    #794500,
-    #945500,
-    #b66b00,
-    #d77f00,
-    #f59200,
-    #fca549,
-    #ffd3ab,
-    #ffe9d5,
-    #fff5ec
+    #2e1600,
+    #4b2800,
+    #6a3b00,
+    #8b5000,
+    #ae6600,
+    #d27c00,
+    #f09631,
+    #ffb873,
+    #ffdcbd,
+    #ffeedf,
+    #fffcf9
   );
 
   @include helpers.rolster-theme(
     'danger',
-    #4b0c0c,
-    #7e1c1b,
-    #981c1e,
-    #bb1e23,
-    #e52c30,
-    #f43c3c,
-    #ff8379,
-    #ffada4,
-    #ffcfca,
-    #ffe7e4,
-    #fff4f3
+    #410002,
+    #690007,
+    #93000f,
+    #c00018,
+    #e5292f,
+    #ff544f,
+    #ff897f,
+    #ffb4ab,
+    #ffdad6,
+    #ffedea,
+    #fffbfb
   );
 
   @include helpers.rolster-theme(
     'berry',
-    #3e0b45,
-    #6b1a75,
-    #811a8d,
-    #9e1cae,
-    #c026d3,
-    #dd49f0,
-    #ee71fe,
-    #f5a2ff,
-    #fac9ff,
-    #fce4ff,
-    #fef3ff
+    #36003d,
+    #580063,
+    #7d008b,
+    #a400b6,
+    #c42bd7,
+    #e24ef5,
+    #f07eff,
+    #f6adff,
+    #fbd7ff,
+    #fdebff,
+    #fffbff
   );
 
   @include helpers.rolster-theme(
     'ross',
-    #4a0c19,
-    #7c1b30,
-    #961c38,
-    #b81e45,
-    #e12c57,
-    #ff4b6e,
-    #ff808f,
-    #ffabb2,
-    #ffced1,
-    #ffe6e7,
-    #fff4f4
+    #40000f,
+    #67001f,
+    #91002f,
+    #bd0041,
+    #e12a57,
+    #ff5070,
+    #ff8795,
+    #ffb2b8,
+    #ffdadc,
+    #ffeced,
+    #fffbfb
   );
 
   @include helpers.rolster-theme(
     'hope',
-    #192e00,
-    #2f5102,
-    #396000,
-    #477600,
-    #599200,
-    #65a30d,
-    #89c152,
-    #aad685,
-    #cbe7b5,
-    #e4f3d9,
-    #f3f9ee
+    #0e2000,
+    #1e3700,
+    #2e4f00,
+    #3f6a00,
+    #508500,
+    #63a106,
+    #7dbc36,
+    #97d956,
+    #b2f573,
+    #cfffa7,
+    #f6fff0
   );
 
   @include helpers.rolster-theme(
     'mountains',
-    #1b231e,
-    #222b25,
-    #303b34,
-    #425047,
-    #54695c,
-    #6c8375,
-    #90a898,
-    #b8cdbf,
-    #d9e7de,
-    #edf5f0,
-    #f8fdfa
+    #0b1f15,
+    #203529,
+    #364b3f,
+    #4d6356,
+    #657c6e,
+    #7f9688,
+    #99b1a2,
+    #b4ccbd,
+    #cfe9d9,
+    #ddf7e7,
+    #f4fff8
   );
 
   @include helpers.rolster-theme(
     'amaizing',
-    #332400,
-    #594200,
-    #6a4f00,
-    #816100,
-    #a07900,
-    #bd8f00,
-    #d8a500,
-    #eab308,
-    #fad88d,
-    #fdebc5,
-    #fef6e7
+    #261900,
+    #3f2e00,
+    #5b4300,
+    #785a00,
+    #977100,
+    #b68a00,
+    #d3a42e,
+    #f0c050,
+    #ffdf9a,
+    #ffefce,
+    #fffcf5
   );
 
   @include helpers.rolster-theme(
     'purple',
-    #1e1e55,
-    #38378e,
-    #4341ad,
-    #5552d9,
-    #6765ff,
-    #8088ff,
+    #190064,
+    #29188a,
+    #3b35a5,
+    #4f50c1,
+    #656ade,
+    #7d85fc,
     #9aa4ff,
-    #b8c1ff,
-    #d4daff,
-    #e8ecff,
-    #f5f6ff
+    #bac3ff,
+    #dce1ff,
+    #edf0ff,
+    #fbfcff
   );
 
   @include helpers.rolster-theme(
     'amber',
-    #431800,
-    #722e01,
-    #883800,
-    #a54500,
-    #cc5700,
-    #ef6f20,
-    #fc8a4f,
-    #ffb08a,
-    #ffd1bc,
-    #ffe8dd,
-    #fff5f0
+    #351000,
+    #562000,
+    #793000,
+    #9f4200,
+    #c65500,
+    #ea6b19,
+    #ff8c51,
+    #ffb692,
+    #ffdbca,
+    #ffede5,
+    #fffbfa
   );
 
   @include helpers.rolster-theme(
     'smartness',
-    #362116,
-    #5e3d2b,
-    #714833,
-    #8b583e,
-    #b67959,
-    #c58666,
-    #d79f82,
-    #e7bba5,
-    #f2d6c8,
-    #f9eae2,
-    #fcf5f2
+    #351000,
+    #552000,
+    #6f3818,
+    #8a4f31,
+    #a56849,
+    #c18262,
+    #dd9c7c,
+    #fab896,
+    #ffdbca,
+    #ffede5,
+    #fffbfa
   );
 
   @include helpers.rolster-theme(
     'obsidian',
-    #23201a,
-    #2d281e,
-    #3e372b,
-    #544b3b,
-    #6e624c,
-    #897b61,
-    #ae9f82,
-    #d2c5ae,
-    #eae2d3,
-    #f6f2ea,
-    #fefcf7
+    #251a03,
+    #3b2f17,
+    #52452d,
+    #6a5d44,
+    #83755c,
+    #9d8f74,
+    #b8aa8e,
+    #d4c5a9,
+    #f0e1c4,
+    #ffefd2,
+    #fffcf6
   );
 
   @include helpers.rolster-theme(
     'neutral',
-    #1e1e31,
-    #26263c,
-    #35354e,
-    #494964,
-    #60607d,
-    #797a95,
-    #9d9eb7,
-    #c4c5d8,
-    #e1e2ee,
-    #f1f2f8,
-    #fbfbff
+    #1a192f,
+    #2e2e45,
+    #44455d,
+    #5b5c76,
+    #747590,
+    #8d8faa,
+    #a8a9c6,
+    #c3c4e2,
+    #dfe0fe,
+    #eff0ff,
+    #fcfcff
   );
 
   &[app-theme='dim'] {
