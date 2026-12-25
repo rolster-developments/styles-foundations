@@ -1,14 +1,22 @@
 // Rolster Technology App Component
-// v1.8.0
+// v1.9.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 21/Nov/2026
-// Updated: 23/Dic/2026
+// Updated: 25/Dic/2026
 
 & {
   --rls-app-background-content: var(--rls-surface);
   --rls-app-background-alternate: var(--rls-surface-container-low);
   --rls-app-background-contrasted: var(--rls-surface-container-highest);
+  --rls-app-background-elevated: var(--rls-surface-container-lowest);
+}
+
+&[app-theme='dark'],
+&[app-theme='dim'],
+[app-theme='dark'] &,
+[app-theme='dim'] & {
+  --rls-app-background-elevated: var(--rls-surface-container-high);
 }
 
 * {

@@ -1,5 +1,5 @@
 // Rolster Technology Modal Component
-// v1.1.0
+// v1.2.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 24/Nov/2026
@@ -12,21 +12,21 @@
 }
 
 .rls-modal-date {
-  --rlc-picker-date-background: var(--rls-surface-container-lowest);
+  --rlc-picker-date-background: var(--rls-app-background-elevated);
   --rlc-picker-date-radius: var(--rls-sizing-x6);
 }
 
 .rls-modal-date-range {
-  --rlc-picker-date-range-background: var(--rls-surface-container-lowest);
+  --rlc-picker-date-range-background: var(--rls-app-background-elevated);
   --rlc-picker-date-range-radius: var(--rls-sizing-x6);
 }
 
 .rls-modal-clock {
-  --rlc-picker-clock-background: var(--rls-surface-container-lowest);
+  --rlc-picker-clock-background: var(--rls-app-background-elevated);
   --rlc-picker-clock-radius: var(--rls-sizing-x6);
 }
 
 .rls-modal-color {
-  --rlc-picker-color-background: var(--rls-surface-container-lowest);
+  --rlc-picker-color-background: var(--rls-app-background-elevated);
   --rlc-picker-color-radius: var(--rls-sizing-x6);
 }

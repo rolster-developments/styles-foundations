@@ -1,5 +1,5 @@
 # Rolster Technology Colors SCSS
-# v1.11.0
+# v1.12.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
@@ -96,7 +96,7 @@ SURFACE_CHROMA = 13.3
 
 SURFACES = {
     'light': {
-        'surface': 98, 'surface-dim': 87, 'surface-bright': 98,
+        'surface': 100, 'surface-dim': 87, 'surface-bright': 100,
         'surface-container-lowest': 100, 'surface-container-low': 96,
         'surface-container': 94, 'surface-container-high': 92,
         'surface-container-highest': 90,

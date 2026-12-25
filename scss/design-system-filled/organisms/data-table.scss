@@ -1,9 +1,9 @@
 // Rolster Technology Datatable Component
-// v2.7.0
+// v2.8.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 23/Abr/2026
-// Updated: 21/Nov/2026
+// Updated: 25/Dic/2026
 
 .rls-datatable {
   --pvt-datatable-border-radius: var(
@@ -19,6 +19,14 @@
   --pvt-datatable-row-background: var(
     --rlc-datatable-row-background,
     var(--rls-app-color-050)
+  );
+  --pvt-datatable-row-background-alternate: var(
+    --rlc-datatable-row-background-alternate,
+    color-mix(
+      in srgb,
+      var(--rls-surface-tint) 6%,
+      var(--rlc-datatable-row-background, var(--rls-app-color-050))
+    )
   );
 
   --pvt-datatable-summary-background: var(
@@ -42,5 +50,13 @@
       --rlc-datatable-cell-font-weight,
       var(--rls-font-weight-regular)
     );
+  }
+
+  &__record {
+    &:nth-child(even of .rls-datatable__record):not([rls-theme]) {
+      --pvt-datatable-row-background: var(
+        --pvt-datatable-row-background-alternate
+      );
+    }
   }
 }
