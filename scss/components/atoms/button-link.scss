@@ -1,0 +1,107 @@
+// Rolster Technology ButtonLink Component
+// v1.0.0
+// @license MIT
+// Author: Rolster Developers
+// Created: 27/Dic/2026
+// Updated: 27/Dic/2026
+
+.rls-button-link {
+  --pvt-button-link-text-decoration: none;
+  --pvt-button-link-color: var(--rlc-button-link-color, var(--rls-theme-main));
+
+  --pvt-button-link-font-size: var(
+    --rlc-button-link-font-size,
+    var(--rls-span-font-size)
+  );
+
+  --pvt-button-link-line-height: var(
+    --rlc-button-link-line-height,
+    var(--rls-span-line-height)
+  );
+
+  --pvt-button-link-letter-spacing: var(
+    --rlc-button-link-letter-spacing,
+    var(--rls-span-letter-spacing)
+  );
+
+  --pvt-button-link-icon-dimension: var(
+    --rlc-button-link-icon-dimension,
+    var(--rls-sizing-x10)
+  );
+
+  --rlc-icon-dimension: var(--pvt-button-link-icon-dimension);
+  --rlc-icon-color: var(--pvt-button-link-color);
+
+  display: inline-flex;
+  align-items: center;
+  width: var(--rlc-button-link-width, auto);
+  column-gap: var(--rlc-button-link-gap, var(--rls-sizing-x2));
+  margin: var(--rlc-button-link-margin, 0rem);
+  padding: var(--rlc-button-link-padding, 0rem);
+  border: none;
+  outline: none;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  user-select: none;
+  color: var(--pvt-button-link-color);
+  font-size: var(--pvt-button-link-font-size);
+  line-height: var(--pvt-button-link-line-height);
+  letter-spacing: var(--pvt-button-link-letter-spacing);
+  font-weight: var(--rlc-button-link-font-weight, 500);
+  text-transform: var(--rlc-button-link-text-transform, none);
+  white-space: nowrap;
+
+  &:not(:disabled):hover {
+    --pvt-button-link-text-decoration: underline;
+  }
+
+  &:not(:disabled):active {
+    --pvt-button-link-color: var(
+      --rlc-button-link-color-pressed,
+      var(--rls-theme-main-pressed)
+    );
+  }
+
+  &:focus-visible {
+    outline: var(--rls-focus-ring);
+    outline-offset: var(--rls-focus-ring-offset);
+    border-radius: var(--rls-sizing-x1);
+  }
+
+  &:disabled {
+    --pvt-button-link-color: var(--rls-disabled-content);
+
+    cursor: not-allowed;
+  }
+
+  &__text {
+    text-decoration: var(--pvt-button-link-text-decoration);
+    text-underline-offset: var(
+      --rlc-button-link-underline-offset,
+      var(--rls-sizing-x1)
+    );
+    text-decoration-thickness: var(--rlc-button-link-underline-thickness, 1px);
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  &[rls-size='small'] {
+    --pvt-button-link-font-size: var(
+      --rlc-button-link-font-size,
+      var(--rls-smalltext-font-size)
+    );
+    --pvt-button-link-line-height: var(
+      --rlc-button-link-line-height,
+      var(--rls-smalltext-line-height)
+    );
+    --pvt-button-link-letter-spacing: var(
+      --rlc-button-link-letter-spacing,
+      var(--rls-smalltext-letter-spacing)
+    );
+    --pvt-button-link-icon-dimension: var(
+      --rlc-button-link-icon-dimension,
+      var(--rls-sizing-x8)
+    );
+  }
+}
