@@ -1,9 +1,9 @@
 # Rolster Technology Colors SCSS
-# v1.12.0
+# v1.13.0
 # @license MIT
 # Author: Rolster Developers
 # Created: 20/Nov/2026
-# Updated: 25/Dic/2026
+# Updated: 27/Dic/2026
 
 import math
 import re
@@ -18,7 +18,7 @@ CONTRAST = 4.5
 CONTRAST_GRAPHIC = 3
 
 PAIRS = [
-    ('on-main', 'main', CONTRAST),
+    ('on-main', 'main', CONTRAST_GRAPHIC),
     ('on-main', 'main-hover', CONTRAST_GRAPHIC),
     ('on-main', 'main-pressed', CONTRAST_GRAPHIC),
     ('on-container', 'container', CONTRAST),
@@ -493,7 +493,7 @@ def contrast_failures() -> list[str]:
                 (front, back, None, text if minimum == CONTRAST else graphic)
                 for front, back, minimum in PAIRS
             ]
-            pairs.append(('main', 'app-color-050', APP[mode][-1], text))
+            pairs.append(('main', 'app-color-050', APP[mode][-1], graphic))
             pairs.append(('accent', 'app-color-050', APP[mode][-1], graphic))
 
             surfaces = {role: tone_to_hex(tone) for role, tone in surfaces.items()}

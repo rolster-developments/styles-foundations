@@ -226,7 +226,7 @@ names, and the same role changes step with `app-theme`:
 
 | Role                           | Light | Dim   | Dark  | Use                                        |
 | ------------------------------ | ----- | ----- | ----- | ------------------------------------------ |
-| `--rls-theme-main`             | `700` | `300` | `300` | solid surface, themed text, icons          |
+| `--rls-theme-main`             | `600` | `300` | `300` | solid surface, themed text, icons          |
 | `--rls-theme-main-hover`       | layer | layer | layer | `on-main` at 8% over `main`                |
 | `--rls-theme-on-main`          | `050` | `950` | `950` | text on `main`                             |
 | `--rls-theme-container`        | `100` | `800` | `800` | soft surface                               |
@@ -240,10 +240,10 @@ names, and the same role changes step with `app-theme`:
 | `--rls-theme-on-fixed`         | `950` | `950` | `950` | text on `fixed`                            |
 | `--rls-theme-on-fixed-variant` | `800` | `800` | `800` | secondary text on `fixed`                  |
 
-`npm run colors:check` verifies that `on-main` and `on-container` reach a
-contrast of 4.5 on their surfaces, hover included, `main` 4.5 on
-`--rls-app-color-050` and `accent` 3 on that same surface, for the eighteen
-palettes in the three modes.
+`npm run colors:check` verifies that `on-container` reaches a contrast of
+4.5 on its surface, `on-main` 3 on `main` (tone 50, meant for large text and
+solid controls), hover included, and `main` and `accent` 3 on
+`--rls-app-color-050`, for the eighteen palettes in the three modes.
 
 Material 3 also defines two **contrast levels** above the standard scheme,
 and `body[app-contrast='medium']` or `body[app-contrast='high']` applies

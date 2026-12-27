@@ -1,9 +1,9 @@
 // Rolster Technology Helpers Foundations
-// v2.0.0
+// v2.1.0
 // @license MIT
 // Author: Rolster Developers
 // Created: 18/Abr/2025
-// Updated: 20/Nov/2026
+// Updated: 27/Dic/2026
 
 @use 'sass:color' as *;
 
@@ -112,6 +112,12 @@
     180deg,
     var(--rls-#{$theme}-color-700) 15%,
     var(--rls-#{$theme}-color-800) 85%
+  );
+
+  --rls-#{$theme}-gradient-600: linear-gradient(
+    180deg,
+    var(--rls-#{$theme}-color-600) 15%,
+    var(--rls-#{$theme}-color-700) 85%
   );
 
   --rls-#{$theme}-gradient-500: linear-gradient(
